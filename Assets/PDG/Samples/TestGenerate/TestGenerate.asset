@@ -1,0 +1,4614 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 804615ceb84784c4f88e885dd3fee7bd, type: 3}
+  m_Name: TestGenerate
+  m_EditorClassIdentifier: 
+  nodes:
+  - id: 837d40f4a96a457a83940be4b45ad348
+    label: "grid1 \xB7 ground"
+    position: {x: 0, y: 0}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 10, y: 1, z: 10}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.78, g: 0.86, b: 0.72, a: 1}
+    weights:
+    - 1
+  - id: 8c2394d6b96645f3a41d17458de4fb05
+    label: "file1 \xB7 lakeWater"
+    position: {x: 0, y: 105}
+    op: 1
+    inputs: []
+    asset: {fileID: 919132149155446097, guid: 26e19a1a910ce88498a0547580ff4a41, type: 3}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 9b8368749d42405da43ff3e480f591c1
+    label: "transform \xB7 lakeWater"
+    position: {x: 210, y: 105}
+    op: 3
+    inputs:
+    - 8c2394d6b96645f3a41d17458de4fb05
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0.01, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.9999999, y: 0.9999999, z: 0.9999999}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 1c0b779f2ee84b0090e13ce53e4c826d
+    label: scatter5
+    position: {x: 210, y: 210}
+    op: 6
+    inputs:
+    - 837d40f4a96a457a83940be4b45ad348
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 13
+    count: 2
+    relax: 10
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: f90bc044ceb64848b1a78fd976223db0
+    label: attribwrangle5
+    position: {x: 420, y: 210}
+    op: 8
+    inputs:
+    - 1c0b779f2ee84b0090e13ce53e4c826d
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 1
+    randomScale: 0
+    writeColor: 1
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 3979.765}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0, g: 0, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 543dbe63fa8e4408977e607711fe0436
+    label: copytopoints5
+    position: {x: 630, y: 210}
+    op: 5
+    inputs:
+    - f90bc044ceb64848b1a78fd976223db0
+    - 9b8368749d42405da43ff3e480f591c1
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 96ddf4840ca440fd869024031871a7c8
+    label: scatter6
+    position: {x: 840, y: 315}
+    op: 6
+    inputs:
+    - 543dbe63fa8e4408977e607711fe0436
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 1000
+    relax: 10
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: a7aa808515ca493e8fc7b0ba221333a2
+    label: scatter11
+    position: {x: 840, y: 420}
+    op: 6
+    inputs:
+    - 543dbe63fa8e4408977e607711fe0436
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 1000
+    relax: 10
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: b5f3630b3f8e48859087948cd94e0bb0
+    label: box1
+    position: {x: 0, y: 525}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 1
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.21, y: 3.528, z: 0.21}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 14e87a7226aa4c52872a5ca6f984a34b
+    label: transform6
+    position: {x: 210, y: 525}
+    op: 3
+    inputs:
+    - b5f3630b3f8e48859087948cd94e0bb0
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 2.46, y: 0, z: 2.2}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 798d0bfd05e74a17bcc3428be2a3cb10
+    label: extractcentroid1
+    position: {x: 420, y: 525}
+    op: 12
+    inputs:
+    - 14e87a7226aa4c52872a5ca6f984a34b
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 83c4fa83f42341b8be90bf351df2412c
+    label: pointreplicate1
+    position: {x: 630, y: 525}
+    op: 13
+    inputs:
+    - 798d0bfd05e74a17bcc3428be2a3cb10
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 15
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 3.29, y: 3.29, z: 3.29}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 9aa92a26f4974232a1fdf4f6aeeae53f
+    label: attribwrangle8
+    position: {x: 1050, y: 630}
+    op: 10
+    inputs:
+    - 83c4fa83f42341b8be90bf351df2412c
+    - a7aa808515ca493e8fc7b0ba221333a2
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.389
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 2ec1fe67d06442be9077a4f6da6a329d
+    label: village1
+    position: {x: 0, y: 630}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 1
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0.0435, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.154, y: 0.924, z: 0.154}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.85, g: 0.42, b: 0.19, a: 1}
+    weights:
+    - 1
+  - id: bb87d516ee8145a8bf1781d16fb4ce23
+    label: copytopoints8
+    position: {x: 1258, y: 489}
+    op: 5
+    inputs:
+    - 9aa92a26f4974232a1fdf4f6aeeae53f
+    - 2ec1fe67d06442be9077a4f6da6a329d
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 053f01248e6944fda1ca347445d9a555
+    label: pointreplicate2
+    position: {x: 1260, y: 728.5}
+    op: 13
+    inputs:
+    - 9aa92a26f4974232a1fdf4f6aeeae53f
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 1
+    seed: 0
+    count: 4
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 4770311baa0b48cca99160ff87a619c5
+    label: tube4
+    position: {x: 0, y: 735}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 2
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.0356, y: 0.125, z: 0.0356}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    weights:
+    - 1
+  - id: d78f33e5b3cc4404881eb7734cf6b624
+    label: copytopoints9
+    position: {x: 1470, y: 735}
+    op: 5
+    inputs:
+    - 053f01248e6944fda1ca347445d9a555
+    - 4770311baa0b48cca99160ff87a619c5
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: a72e027ed0a04f65990494b1621564d1
+    label: merge7
+    position: {x: 1740.5, y: 620.5}
+    op: 4
+    inputs:
+    - bb87d516ee8145a8bf1781d16fb4ce23
+    - d78f33e5b3cc4404881eb7734cf6b624
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: c2dc7ee542384f17a26a886e99d15fa7
+    label: merge6
+    position: {x: 1050, y: 1155}
+    op: 4
+    inputs:
+    - 96ddf4840ca440fd869024031871a7c8
+    - 83c4fa83f42341b8be90bf351df2412c
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 2
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 39492e512db846deafcb82d322a51846
+    label: scatter1
+    position: {x: 202.75705, y: 1561.9626}
+    op: 6
+    inputs:
+    - 837d40f4a96a457a83940be4b45ad348
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 1
+    count: 12
+    relax: 3
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: bfe226ea456b4020aab1525f0d6ac323
+    label: attribwrangle1
+    position: {x: 543.36395, y: 1523.6807}
+    op: 8
+    inputs:
+    - 39492e512db846deafcb82d322a51846
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 1
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.001, y: 1}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: fc45326eae1d47e9ba78261c9cedee84
+    label: tube1
+    position: {x: 0, y: 1575}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 2
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0.2, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 0.52, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.23, g: 0.55, b: 0.28, a: 1}
+    weights:
+    - 1
+  - id: 98effd511dcc4e078a9e934684c3c211
+    label: ROVM1
+    position: {x: 1267.9673, y: 1529.3694}
+    op: 10
+    inputs:
+    - bfe226ea456b4020aab1525f0d6ac323
+    - c2dc7ee542384f17a26a886e99d15fa7
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.549
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: ca860e431e5b40088e7b0f8ec17668a7
+    label: copytopoints1
+    position: {x: 1470, y: 1575}
+    op: 5
+    inputs:
+    - 98effd511dcc4e078a9e934684c3c211
+    - fc45326eae1d47e9ba78261c9cedee84
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: cab6ffa93ce34f37a598f2bf71bd0a33
+    label: mountain1
+    position: {x: 0, y: 1680}
+    op: 1
+    inputs: []
+    asset: {fileID: 919132149155446097, guid: 913ff3691ef181d4fbeb1f75addbc5db, type: 3}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: a57f75db28d94a1eba92f42f3cfe4fb2
+    label: "transform \xB7 mountain_1"
+    position: {x: 210, y: 1680}
+    op: 3
+    inputs:
+    - cab6ffa93ce34f37a598f2bf71bd0a33
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.4999999, y: 0.22499995, z: 0.4999999}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 20449a096d554be58d0b8480d0089e50
+    label: mountain2
+    position: {x: 0, y: 1785}
+    op: 1
+    inputs: []
+    asset: {fileID: 919132149155446097, guid: ea65b5b2243da0646a12922c01df5951, type: 3}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: a074c6631aa34e84ae3c0173102506dc
+    label: "transform \xB7 mountain_2"
+    position: {x: 210, y: 1785}
+    op: 3
+    inputs:
+    - 20449a096d554be58d0b8480d0089e50
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.50000006, y: 0.22500002, z: 0.50000006}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 7d3af2e5852c4f579019486db539f6b0
+    label: mountain3
+    position: {x: 0, y: 1890}
+    op: 1
+    inputs: []
+    asset: {fileID: 919132149155446097, guid: d24a64f5095fb304f9578ec5409d756b, type: 3}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: f4874394cfaf4906b8ac037b076be079
+    label: "transform \xB7 mountain_3"
+    position: {x: 210, y: 1890}
+    op: 3
+    inputs:
+    - 7d3af2e5852c4f579019486db539f6b0
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.5, y: 0.225, z: 0.5}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: c0c2d5d8ca814e449f00da12a39896a0
+    label: mountain4
+    position: {x: 0, y: 1995}
+    op: 1
+    inputs: []
+    asset: {fileID: 919132149155446097, guid: 4cac664432721be4ebde149c7cbf0b67, type: 3}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: aaf2facada4d46e1b348eaaa88bbef41
+    label: "transform \xB7 mountain_4"
+    position: {x: 210, y: 1995}
+    op: 3
+    inputs:
+    - c0c2d5d8ca814e449f00da12a39896a0
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.4999999, y: 0.22499995, z: 0.4999999}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 0aae5ddb474b465c97cc9230a3ca2f67
+    label: merge3
+    position: {x: 463.32907, y: 1917.6233}
+    op: 4
+    inputs:
+    - a57f75db28d94a1eba92f42f3cfe4fb2
+    - a074c6631aa34e84ae3c0173102506dc
+    - f4874394cfaf4906b8ac037b076be079
+    - aaf2facada4d46e1b348eaaa88bbef41
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 1
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: aaa5c37f9ad247d9a962b0379bf2f180
+    label: scatter4
+    position: {x: 247.43657, y: 2510.2942}
+    op: 6
+    inputs:
+    - 837d40f4a96a457a83940be4b45ad348
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 6
+    relax: 10
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 8e0f464efc224279937f1492fe8c6fcf
+    label: attribwrangle4
+    position: {x: 452.27695, y: 2509.6309}
+    op: 8
+    inputs:
+    - aaa5c37f9ad247d9a962b0379bf2f180
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 1
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 3979.765}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 1e24e8eb3918497abfb87feeb7af9c3b
+    label: attribfrompieces1
+    position: {x: 665.41156, y: 2496.7903}
+    op: 9
+    inputs:
+    - 8e0f464efc224279937f1492fe8c6fcf
+    - 0aae5ddb474b465c97cc9230a3ca2f67
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 1
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: c58c762b15a24bf89cc1d8d8ddfc9907
+    label: ROVM4
+    position: {x: 1223.5, y: 2541}
+    op: 10
+    inputs:
+    - 1e24e8eb3918497abfb87feeb7af9c3b
+    - c2dc7ee542384f17a26a886e99d15fa7
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.549
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 27c35777b01c4f92865827a674199a23
+    label: copytopoints4
+    position: {x: 1470, y: 2520}
+    op: 5
+    inputs:
+    - c58c762b15a24bf89cc1d8d8ddfc9907
+    - 0aae5ddb474b465c97cc9230a3ca2f67
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: eed1c01d6fe14c3ba069f083f9dfd023
+    label: scatter8
+    position: {x: 1680, y: 2520}
+    op: 6
+    inputs:
+    - 27c35777b01c4f92865827a674199a23
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 1000
+    relax: 10
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 984745e3e10f4c58a32684bd72fb1401
+    label: attribwrangle6
+    position: {x: 1890, y: 2520}
+    op: 8
+    inputs:
+    - eed1c01d6fe14c3ba069f083f9dfd023
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 1
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: a1e764bdbd8d4b38846cd36341408012
+    label: merge5
+    position: {x: 2100, y: 2625}
+    op: 4
+    inputs:
+    - 39492e512db846deafcb82d322a51846
+    - 984745e3e10f4c58a32684bd72fb1401
+    - c2dc7ee542384f17a26a886e99d15fa7
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 2
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: c60dc3a86a0544d091acda936a159f62
+    label: scatter2
+    position: {x: 210, y: 3045}
+    op: 6
+    inputs:
+    - 837d40f4a96a457a83940be4b45ad348
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 56
+    relax: 10
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: f0af822a4bf94fa5b530d77bcdd23c4b
+    label: ROVM
+    position: {x: 2310, y: 3045}
+    op: 10
+    inputs:
+    - c60dc3a86a0544d091acda936a159f62
+    - a1e764bdbd8d4b38846cd36341408012
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.549
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: f9bed1492b424ba69067c05fdbbced70
+    label: village
+    position: {x: 0, y: 3045}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 1
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0.0435, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.154, y: 0.154, z: 0.154}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.85, g: 0.42, b: 0.19, a: 1}
+    weights:
+    - 1
+  - id: 498193bedeb342bc8b4ecee362746a55
+    label: copytopoints2
+    position: {x: 2526, y: 2965.5}
+    op: 5
+    inputs:
+    - f0af822a4bf94fa5b530d77bcdd23c4b
+    - f9bed1492b424ba69067c05fdbbced70
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 3e7a212592c74eadbec841fcae2db663
+    label: checkNextPoint + CreateLine
+    position: {x: 2517, y: 3098}
+    op: 14
+    inputs:
+    - f0af822a4bf94fa5b530d77bcdd23c4b
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 10
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 2c805c7572b949d38ed41e1914871e6f
+    label: resample1
+    position: {x: 2730, y: 3150}
+    op: 15
+    inputs:
+    - 3e7a212592c74eadbec841fcae2db663
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.083
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 13882503509b464eb56f4b8fa116e8fa
+    label: attribwrangle2
+    position: {x: 2938.5, y: 3163.5}
+    op: 16
+    inputs:
+    - 2c805c7572b949d38ed41e1914871e6f
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.48
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 86f3dba732e74c4bbb4d81757f027728
+    label: smooth1
+    position: {x: 3150, y: 3150}
+    op: 17
+    inputs:
+    - 13882503509b464eb56f4b8fa116e8fa
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 0ae8d51848364767b23cfa7d96ffd80a
+    label: sweep1
+    position: {x: 3360, y: 3150}
+    op: 18
+    inputs:
+    - 86f3dba732e74c4bbb4d81757f027728
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.0332
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.34, g: 0.23, b: 0.15, a: 1}
+    weights:
+    - 1
+  - id: 6e293ce09a244ab8b16f70d7baa0c342
+    label: road reference points
+    position: {x: 3360, y: 3249}
+    op: 23
+    inputs:
+    - 86f3dba732e74c4bbb4d81757f027728
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 12bb4c62806340eeb0ff9254274f2a7b
+    label: merge2
+    position: {x: 3570, y: 3360}
+    op: 4
+    inputs:
+    - 39492e512db846deafcb82d322a51846
+    - 6e293ce09a244ab8b16f70d7baa0c342
+    - 96ddf4840ca440fd869024031871a7c8
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 2
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 22a5b403b5e94c828af38d90e67c364f
+    label: clusterpoints1
+    position: {x: 210, y: 3780}
+    op: 7
+    inputs:
+    - 837d40f4a96a457a83940be4b45ad348
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 10
+    count: 30
+    relax: 0
+    iterations: 50
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 4543ba44f78a431783a2d755e403aadf
+    label: scatter3
+    position: {x: 420, y: 3780}
+    op: 6
+    inputs:
+    - 22a5b403b5e94c828af38d90e67c364f
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 416
+    relax: 1
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 1
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 6322732501b846f9b7ebd42127e9a57c
+    label: Cd.r <= 1
+    position: {x: 630, y: 3780}
+    op: 11
+    inputs:
+    - 4543ba44f78a431783a2d755e403aadf
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: ea8448ae86cc4d449d31391bcab614e8
+    label: attribwrangle3
+    position: {x: 3780, y: 3780}
+    op: 10
+    inputs:
+    - 6322732501b846f9b7ebd42127e9a57c
+    - 12bb4c62806340eeb0ff9254274f2a7b
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.1629
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 3910f3732e014db49470bad4ed913f5e
+    label: tube2
+    position: {x: 0, y: 3780}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 2
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.0356, y: 0.125, z: 0.0356}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 41d7a867e4ee489f9d99350d859b8707
+    label: copytopoints3
+    position: {x: 3990, y: 3780}
+    op: 5
+    inputs:
+    - ea8448ae86cc4d449d31391bcab614e8
+    - 3910f3732e014db49470bad4ed913f5e
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 07b603504cbf4ab6840475223b85400c
+    label: scatter7
+    position: {x: 210, y: 3885}
+    op: 6
+    inputs:
+    - 837d40f4a96a457a83940be4b45ad348
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 22
+    count: 11
+    relax: 10
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 0b8154c6a28d49229b61875ec006c61d
+    label: ROVM2
+    position: {x: 2345, y: 3849}
+    op: 10
+    inputs:
+    - 07b603504cbf4ab6840475223b85400c
+    - a1e764bdbd8d4b38846cd36341408012
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.65
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: d80229e70d0c4a4584bf737de9b30b06
+    label: sphere1
+    position: {x: 0, y: 3885}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 3
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.19, y: 0.19, z: 0.19}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.76, g: 0.33, b: 0.45, a: 1}
+    weights:
+    - 1
+  - id: eb8f284857fc44059db9081464084a6e
+    label: copytopoints6
+    position: {x: 2520, y: 3885}
+    op: 5
+    inputs:
+    - 0b8154c6a28d49229b61875ec006c61d
+    - d80229e70d0c4a4584bf737de9b30b06
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: c79cf153593a420ca4707ad54ce91e71
+    label: scatter9
+    position: {x: 840, y: 3990}
+    op: 6
+    inputs:
+    - 543dbe63fa8e4408977e607711fe0436
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 2
+    relax: 10
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 2a329ba8688d44b0be80ff24a09160fe
+    label: attribwrangle7
+    position: {x: 1050, y: 3990}
+    op: 8
+    inputs:
+    - c79cf153593a420ca4707ad54ce91e71
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 1
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 3979.765}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.5, g: 0.5, b: 0, a: 1}
+    weights:
+    - 1
+  - id: 2b08599729984a44b968dc371609e210
+    label: tube3
+    position: {x: 0, y: 3990}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 2
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.144, y: 0.23, z: 0.144}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: f0771fc530144b7a9f1f683a82a39e72
+    label: copytopoints7
+    position: {x: 1260, y: 3990}
+    op: 5
+    inputs:
+    - 2a329ba8688d44b0be80ff24a09160fe
+    - 2b08599729984a44b968dc371609e210
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: bb8ce13fe9a74def96e0bc26c3a4c222
+    label: scatter10
+    position: {x: 191.73593, y: 4054.257}
+    op: 6
+    inputs:
+    - 837d40f4a96a457a83940be4b45ad348
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 640
+    relax: 10
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 5ec0eb81f159410eaee9f8ebe7643102
+    label: box2
+    position: {x: 0, y: 4095}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 1
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.03, y: 0.03, z: 0.03}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.85, g: 0.82, b: 0.57, a: 1}
+    weights:
+    - 1
+  - id: abd4a81ae95244d0bf0d9a98f6e161b1
+    label: copytopoints10
+    position: {x: 420, y: 4095}
+    op: 5
+    inputs:
+    - bb8ce13fe9a74def96e0bc26c3a4c222
+    - 5ec0eb81f159410eaee9f8ebe7643102
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 54ad3b9e299f4e9ea191c435f0498002
+    label: placed box vertices
+    position: {x: 630, y: 4095}
+    op: 19
+    inputs:
+    - abd4a81ae95244d0bf0d9a98f6e161b1
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: c9d3458fd5fd445b804be18db75086ae
+    label: ROVM3
+    position: {x: 2310, y: 4095}
+    op: 20
+    inputs:
+    - 54ad3b9e299f4e9ea191c435f0498002
+    - a1e764bdbd8d4b38846cd36341408012
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.549
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 3d5d3d88d5b8473ca47fec2c5139c3b0
+    label: merge1
+    position: {x: 4200, y: 4200}
+    op: 4
+    inputs:
+    - 498193bedeb342bc8b4ecee362746a55
+    - 837d40f4a96a457a83940be4b45ad348
+    - ca860e431e5b40088e7b0f8ec17668a7
+    - 0ae8d51848364767b23cfa7d96ffd80a
+    - 41d7a867e4ee489f9d99350d859b8707
+    - 27c35777b01c4f92865827a674199a23
+    - 543dbe63fa8e4408977e607711fe0436
+    - eb8f284857fc44059db9081464084a6e
+    - f0771fc530144b7a9f1f683a82a39e72
+    - c9d3458fd5fd445b804be18db75086ae
+    - a72e027ed0a04f65990494b1621564d1
+    - 
+    - 
+    - 
+    - 
+    - 
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 5eec5912572e4bfd92f9e43cc6f71647
+    label: "clip1 \xB7 Z >= -5"
+    position: {x: 4410, y: 4200}
+    op: 21
+    inputs:
+    - 3d5d3d88d5b8473ca47fec2c5139c3b0
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: -5
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 664b3586efd84e7eaeb15d97af1485ca
+    label: SceneOutput
+    position: {x: 4620, y: 4200}
+    op: 22
+    inputs:
+    - 5eec5912572e4bfd92f9e43cc6f71647
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  output: 664b3586efd84e7eaeb15d97af1485ca
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

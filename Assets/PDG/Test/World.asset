@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11a790d133ac4c00ac65c8998fee2ed3, type: 3}
+  m_Name: World
+  m_EditorClassIdentifier: 
+  schema: 3
+  seed: 1234
+  tiles: 8
+  tileSize: 32
+  resolution: 16
+  geometry: {fileID: 0}
+  roadA: {x: 10, y: 20}
+  roadB: {x: 175, y: 110}
+  foliage: {r: 0.13, g: 0.39, b: 0.18, a: 1}
+  nodes:
+  - id: 177c262d84b34d9aab092d29e240152a
+    input: 
+    op: 0
+    position: {x: 20, y: 60}
+    value: 4
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+    prefab: {fileID: 0}
+    meshInstancesOnly: 0
+    prefabGuid: 
+  - id: a9e1545e301c483b8d083de5dffdb63c
+    input: 177c262d84b34d9aab092d29e240152a
+    op: 1
+    position: {x: 210, y: 60}
+    value: 3
+    expression: '@P.y = @P.y + sin(@P.x * 0.05)'
+    extension: {fileID: 0}
+    prefab: {fileID: 0}
+    meshInstancesOnly: 0
+    prefabGuid: 
+  - id: a84a0996b6804e7ea11e63dc35fdaaf1
+    input: a9e1545e301c483b8d083de5dffdb63c
+    op: 2
+    position: {x: 400, y: 30}
+    value: 3
+    expression: '@uv.x = @uv.x'
+    extension: {fileID: 0}
+    prefab: {fileID: 0}
+    meshInstancesOnly: 0
+    prefabGuid: 
+  - id: db6f243a90b74c1ca471568cc15836ba
+    input: a84a0996b6804e7ea11e63dc35fdaaf1
+    op: 3
+    position: {x: 590, y: 30}
+    value: 3
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+    prefab: {fileID: 0}
+    meshInstancesOnly: 0
+    prefabGuid: 
+  - id: 9b505c387461488e946e3f86954942ce
+    input: a9e1545e301c483b8d083de5dffdb63c
+    op: 4
+    position: {x: 400, y: 150}
+    value: 24
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+    prefab: {fileID: 0}
+    meshInstancesOnly: 0
+    prefabGuid: 
+  - id: 5d85166051b34d8a9da0354095dd8ef3
+    input: 9b505c387461488e946e3f86954942ce
+    op: 5
+    position: {x: 590, y: 150}
+    value: 3
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+    prefab: {fileID: 0}
+    meshInstancesOnly: 0
+    prefabGuid: 
+  - id: fefd761028bc47778bf335363da93024
+    input: 5d85166051b34d8a9da0354095dd8ef3
+    op: 6
+    position: {x: 780, y: 150}
+    value: 3
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+    prefab: {fileID: 0}
+    meshInstancesOnly: 0
+    prefabGuid: 
+  - id: 0529a11eb38747f586b549fd3a367268
+    input: fefd761028bc47778bf335363da93024
+    op: 8
+    position: {x: 970, y: 150}
+    value: 3
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+    prefab: {fileID: 0}
+    meshInstancesOnly: 0
+    prefabGuid: 

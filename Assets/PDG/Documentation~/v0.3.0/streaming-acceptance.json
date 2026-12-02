@@ -1,0 +1,13 @@
+{
+    "passed": true,
+    "nearHit": true,
+    "farMiss": true,
+    "reversedAfterMove": true,
+    "cutPersists": true,
+    "baseUnchanged": true,
+    "saveReloaded": true,
+    "reads": 80,
+    "generated": 0,
+    "resident": 26,
+    "error": ""
+}

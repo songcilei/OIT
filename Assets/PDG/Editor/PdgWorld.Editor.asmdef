@@ -1,0 +1,1 @@
+{"name":"PdgWorld.Editor","rootNamespace":"PdgWorld.Editor","references":["PdgWorld.Runtime"],"includePlatforms":["Editor"]}

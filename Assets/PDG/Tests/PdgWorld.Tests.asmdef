@@ -1,0 +1,1 @@
+{"name":"PdgWorld.Tests","references":["PdgWorld.Runtime","PdgWorld.Editor"],"optionalUnityReferences":["TestAssemblies"],"includePlatforms":["Editor"]}

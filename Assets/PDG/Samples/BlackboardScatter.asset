@@ -1,0 +1,932 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!28 &-7064401836362988672
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Allowed rows (G)
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_ForcedFallbackFormat: 4
+  m_DownscaleFallback: 0
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 2
+  m_Width: 6
+  m_Height: 6
+  m_CompleteImageSize: 144
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 0
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 0
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 0
+  m_PlatformBlob: 
+  image data: 144
+  _typelessdata: 000000ff000000ff000000ff000000ff000000ff000000ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff000000ff000000ff000000ff000000ff000000ff000000ff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 804615ceb84784c4f88e885dd3fee7bd, type: 3}
+  m_Name: BlackboardScatter
+  m_EditorClassIdentifier: 
+  nodes:
+  - id: 1d98ac10590145aaa2c8019de65d78e6
+    label: "Texture \xB7 Green mask"
+    position: {x: 0, y: 0}
+    op: 25
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: 4873049411393159168
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: f342efdb59554b78ab5e3b85e99b4f9c
+    label: "Paint \xB7 Biomes"
+    position: {x: 0, y: 150}
+    op: 26
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: 4873049411393159169
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 6b20d855bef342ca85b7fb4dda14fda1
+    label: World XZ
+    position: {x: 230, y: 0}
+    op: 24
+    inputs:
+    - 1d98ac10590145aaa2c8019de65d78e6
+    - f342efdb59554b78ab5e3b85e99b4f9c
+    asset: {fileID: 0}
+    board:
+      rid: 4873049411393159170
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 011814bd872c4428ab3dc9ec2f97eac0
+    label: "Read \xB7 Allowed"
+    position: {x: 0, y: 340}
+    op: 27
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: 4873049411393159171
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 94ec154f7c3646ffa26590b14db94754
+    label: "Read \xB7 Biomes"
+    position: {x: 240, y: 475}
+    op: 27
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: 4873049411393159172
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: da53ccd747fc481591ab82cb594592e1
+    label: "Ground 12 \xD7 12"
+    position: {x: 0, y: 450}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 12, y: 1, z: 12}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.32, g: 0.36, b: 0.32, a: 1}
+    weights:
+    - 1
+  - id: 6b7e64d8d6e34faeb7a5c4ef8c627273
+    label: Scatter in mask
+    position: {x: 240, y: 340}
+    op: 6
+    inputs:
+    - da53ccd747fc481591ab82cb594592e1
+    - 011814bd872c4428ab3dc9ec2f97eac0
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 2026
+    count: 160
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: ba01a8be9c864a2bab12c499f1059dcf
+    label: Keep forest cells
+    position: {x: 470, y: 340}
+    op: 28
+    inputs:
+    - 6b7e64d8d6e34faeb7a5c4ef8c627273
+    - 94ec154f7c3646ffa26590b14db94754
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 0f328d034874424ebc28af7a9edbf505
+    label: Box
+    position: {x: 470, y: 485}
+    op: 2
+    inputs: []
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 1
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0.3, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 0.32, y: 0.6, z: 0.32}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 0.14, g: 0.7, b: 0.3, a: 1}
+    weights:
+    - 1
+  - id: 96299c56cbb647a7b559721633e25e89
+    label: Copy boxes
+    position: {x: 695, y: 340}
+    op: 5
+    inputs:
+    - ba01a8be9c864a2bab12c499f1059dcf
+    - 0f328d034874424ebc28af7a9edbf505
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: f24d3f2d7168452098dfad44999ae20c
+    label: Ground + boxes
+    position: {x: 915, y: 340}
+    op: 4
+    inputs:
+    - da53ccd747fc481591ab82cb594592e1
+    - 96299c56cbb647a7b559721633e25e89
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 5c2af3e188cb4647870785b456d0b73e
+    label: Scene output
+    position: {x: 1130, y: 340}
+    op: 22
+    inputs:
+    - f24d3f2d7168452098dfad44999ae20c
+    asset: {fileID: 0}
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  output: 5c2af3e188cb4647870785b456d0b73e
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4873049411393159168
+      type: {class: BoardTexture, ns: PdgWorld.Sop, asm: PdgWorld.Runtime}
+      data:
+        texture: {fileID: -7064401836362988672}
+        firstCell: {x: 0, y: 0}
+        cellCount: {x: 6, y: 6}
+        channel: 1
+        threshold: 0.5
+        keyR: r
+        keyG: g
+        keyB: b
+        keyA: a
+    - rid: 4873049411393159169
+      type: {class: BoardPaint, ns: PdgWorld.Sop, asm: PdgWorld.Runtime}
+      data:
+        brushBool: 1
+        brushEntries:
+        - key: biome
+          value:
+            type: 2
+            number: 0
+            flag: 0
+            text: forest
+        marks:
+        - cell: {x: 1, y: 1}
+          flag: 1
+          entries:
+          - key: biome
+            value:
+              type: 2
+              number: 0
+              flag: 0
+              text: forest
+        - cell: {x: 1, y: 3}
+          flag: 1
+          entries:
+          - key: biome
+            value:
+              type: 2
+              number: 0
+              flag: 0
+              text: forest
+        - cell: {x: 2, y: 2}
+          flag: 1
+          entries:
+          - key: biome
+            value:
+              type: 2
+              number: 0
+              flag: 0
+              text: forest
+        - cell: {x: 2, y: 4}
+          flag: 1
+          entries:
+          - key: biome
+            value:
+              type: 2
+              number: 0
+              flag: 0
+              text: forest
+        - cell: {x: 3, y: 1}
+          flag: 1
+          entries:
+          - key: biome
+            value:
+              type: 2
+              number: 0
+              flag: 0
+              text: forest
+        - cell: {x: 3, y: 3}
+          flag: 1
+          entries:
+          - key: biome
+            value:
+              type: 2
+              number: 0
+              flag: 0
+              text: forest
+        - cell: {x: 4, y: 2}
+          flag: 1
+          entries:
+          - key: biome
+            value:
+              type: 2
+              number: 0
+              flag: 0
+              text: forest
+        - cell: {x: 4, y: 4}
+          flag: 1
+          entries:
+          - key: biome
+            value:
+              type: 2
+              number: 0
+              flag: 0
+              text: forest
+    - rid: 4873049411393159170
+      type: {class: BoardGrid, ns: PdgWorld.Sop, asm: PdgWorld.Runtime}
+      data:
+        originXZ: {x: -6, y: -6}
+        cellSize: 2
+        layers:
+        - id: 9e78358285ba460d853a0bc1da25be86
+          name: Allowed
+          type: 0
+        - id: 44b2f225ffce4bbd9eb4a3a4c9ea94b0
+          name: Biomes
+          type: 1
+    - rid: 4873049411393159171
+      type: {class: BoardRead, ns: PdgWorld.Sop, asm: PdgWorld.Runtime}
+      data:
+        boardId: 6b20d855bef342ca85b7fb4dda14fda1
+        layerId: 9e78358285ba460d853a0bc1da25be86
+        key: r
+        text: 
+        query: 0
+        comparison: 4
+        threshold: 0
+        invert: 0
+    - rid: 4873049411393159172
+      type: {class: BoardRead, ns: PdgWorld.Sop, asm: PdgWorld.Runtime}
+      data:
+        boardId: 6b20d855bef342ca85b7fb4dda14fda1
+        layerId: 44b2f225ffce4bbd9eb4a3a4c9ea94b0
+        key: biome
+        text: forest
+        query: 3
+        comparison: 4
+        threshold: 0
+        invert: 0

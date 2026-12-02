@@ -1,0 +1,19 @@
+{
+  "packBytes": 6842952,
+  "tilesPerAxis": 32,
+  "tileMetres": 32,
+  "bytesPerLayer": {
+    "fineTerrain": 1608176,
+    "coarseTerrain": 580608,
+    "scatter": 4604978
+  },
+  "pageCountPerLayer": 1024,
+  "fineGridResolution": [
+    16
+  ],
+  "coarseGridResolution": [
+    4
+  ],
+  "scatterInstancesInPack": 264978,
+  "note": "Payload excludes world header and index. Far tiles request only their coarseTerrain payload."
+}

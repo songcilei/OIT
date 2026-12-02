@@ -1,0 +1,917 @@
+{
+  "source": "D:/HoudiniProject/TestGenerate.hip",
+  "houdini": "20.5.487",
+  "frame": 1.0,
+  "network": "/obj/grid1",
+  "output": "clip1",
+  "nodes": [
+    {
+      "node": "CreateLine",
+      "type": "attribwrangle",
+      "inputs": [
+        "checkNextPoint"
+      ],
+      "active": true,
+      "points": 62,
+      "primitives": 31,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "ROVM",
+      "type": "attribwrangle",
+      "inputs": [
+        "scatter2",
+        "merge5"
+      ],
+      "active": true,
+      "points": 31,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "ROVM1",
+      "type": "attribwrangle",
+      "inputs": [
+        "attribwrangle1",
+        "merge6"
+      ],
+      "active": true,
+      "points": 10,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "ROVM2",
+      "type": "attribwrangle",
+      "inputs": [
+        "scatter7",
+        "merge5"
+      ],
+      "active": true,
+      "points": 5,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "ROVM3",
+      "type": "attribwrangle",
+      "inputs": [
+        "copytopoints10",
+        "merge5"
+      ],
+      "active": true,
+      "points": 2684,
+      "primitives": 3840,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "ROVM4",
+      "type": "attribwrangle",
+      "inputs": [
+        "attribfrompieces1",
+        "merge6"
+      ],
+      "active": true,
+      "points": 6,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "attribfrompieces1",
+      "type": "attribfrompieces",
+      "inputs": [
+        "attribwrangle4",
+        "merge3"
+      ],
+      "active": true,
+      "points": 6,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "attribwrangle1",
+      "type": "attribwrangle",
+      "inputs": [
+        "scatter1"
+      ],
+      "active": true,
+      "points": 12,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "attribwrangle2",
+      "type": "attribwrangle",
+      "inputs": [
+        "resample1"
+      ],
+      "active": true,
+      "points": 566,
+      "primitives": 31,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "attribwrangle3",
+      "type": "attribwrangle",
+      "inputs": [
+        "scatter3",
+        "merge2"
+      ],
+      "active": true,
+      "points": 311,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "attribwrangle4",
+      "type": "attribwrangle",
+      "inputs": [
+        "scatter4"
+      ],
+      "active": true,
+      "points": 6,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "attribwrangle5",
+      "type": "attribwrangle",
+      "inputs": [
+        "scatter5"
+      ],
+      "active": true,
+      "points": 2,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "attribwrangle6",
+      "type": "attribwrangle",
+      "inputs": [
+        "scatter8"
+      ],
+      "active": true,
+      "points": 1000,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "attribwrangle7",
+      "type": "attribwrangle",
+      "inputs": [
+        "scatter9"
+      ],
+      "active": true,
+      "points": 2,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "attribwrangle8",
+      "type": "attribwrangle",
+      "inputs": [
+        "pointreplicate1",
+        "scatter11"
+      ],
+      "active": true,
+      "points": 8,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "box1",
+      "type": "box",
+      "inputs": [],
+      "active": true,
+      "points": 8,
+      "primitives": 6,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "box2",
+      "type": "box",
+      "inputs": [],
+      "active": true,
+      "points": 8,
+      "primitives": 6,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "checkNextPoint",
+      "type": "attribwrangle",
+      "inputs": [
+        "ROVM"
+      ],
+      "active": true,
+      "points": 31,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "clip1",
+      "type": "clip::2.0",
+      "inputs": [
+        "merge1"
+      ],
+      "active": true,
+      "points": 14981,
+      "primitives": 11188,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "clusterpoints1",
+      "type": "clusterpoints",
+      "inputs": [
+        "grid1"
+      ],
+      "active": true,
+      "points": 100,
+      "primitives": 81,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints1",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "tube1",
+        "ROVM1"
+      ],
+      "active": true,
+      "points": 240,
+      "primitives": 120,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints10",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "box2",
+        "scatter10"
+      ],
+      "active": true,
+      "points": 5120,
+      "primitives": 3840,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints2",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "village",
+        "ROVM"
+      ],
+      "active": true,
+      "points": 248,
+      "primitives": 186,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints3",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "tube2",
+        "attribwrangle3"
+      ],
+      "active": true,
+      "points": 7464,
+      "primitives": 3732,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints4",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "merge3",
+        "ROVM4"
+      ],
+      "active": true,
+      "points": 1023,
+      "primitives": 1023,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints5",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "transform5",
+        "attribwrangle5"
+      ],
+      "active": true,
+      "points": 64,
+      "primitives": 2,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints6",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "sphere1",
+        "ROVM2"
+      ],
+      "active": true,
+      "points": 1330,
+      "primitives": 1440,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints7",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "tube3",
+        "attribwrangle7"
+      ],
+      "active": true,
+      "points": 48,
+      "primitives": 24,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints8",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "village1",
+        "attribwrangle8"
+      ],
+      "active": true,
+      "points": 64,
+      "primitives": 48,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "copytopoints9",
+      "type": "copytopoints::2.0",
+      "inputs": [
+        "tube4",
+        "pointreplicate2"
+      ],
+      "active": true,
+      "points": 768,
+      "primitives": 384,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "extractcentroid1",
+      "type": "extractcentroid",
+      "inputs": [
+        "transform6"
+      ],
+      "active": true,
+      "points": 1,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "file1",
+      "type": "file",
+      "inputs": [],
+      "active": true,
+      "points": 32,
+      "primitives": 1,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "grid1",
+      "type": "grid",
+      "inputs": [],
+      "active": true,
+      "points": 100,
+      "primitives": 81,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "merge1",
+      "type": "merge",
+      "inputs": [
+        "copytopoints2",
+        "grid1",
+        "copytopoints1",
+        "sweep1",
+        "copytopoints3",
+        "copytopoints4",
+        "copytopoints5",
+        "copytopoints6",
+        "copytopoints7",
+        "ROVM3",
+        "null1"
+      ],
+      "active": true,
+      "points": 15165,
+      "primitives": 11415,
+      "warnings": [
+        "A mis-match of attributes on the inputs was detected.  Some attribute values may not be initialized to expected values, e.g.: faceID, Cd, cluster, name, fbx_translation, ..."
+      ],
+      "errors": []
+    },
+    {
+      "node": "merge2",
+      "type": "merge",
+      "inputs": [
+        "scatter1",
+        "smooth1",
+        "scatter6"
+      ],
+      "active": true,
+      "points": 1578,
+      "primitives": 31,
+      "warnings": [
+        "A mis-match of attributes on the inputs was detected.  Some attribute values may not be initialized to expected values, e.g.: faceID, fbx_scale, Cd, uv, fbx_translation, ..."
+      ],
+      "errors": []
+    },
+    {
+      "node": "merge3",
+      "type": "merge",
+      "inputs": [
+        "transform1",
+        "transform2",
+        "transform3",
+        "transform4"
+      ],
+      "active": true,
+      "points": 726,
+      "primitives": 726,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "merge4",
+      "type": "merge",
+      "inputs": [
+        "copytopoints4",
+        "grid1"
+      ],
+      "active": false
+    },
+    {
+      "node": "merge5",
+      "type": "merge",
+      "inputs": [
+        "scatter1",
+        "attribwrangle6",
+        "merge6"
+      ],
+      "active": true,
+      "points": 2027,
+      "primitives": 0,
+      "warnings": [
+        "A mis-match of attributes on the inputs was detected.  Some attribute values may not be initialized to expected values, e.g.: uv, fbx_scale, name, fbx_translation, N, ..."
+      ],
+      "errors": []
+    },
+    {
+      "node": "merge6",
+      "type": "merge",
+      "inputs": [
+        "scatter6",
+        "pointreplicate1"
+      ],
+      "active": true,
+      "points": 1015,
+      "primitives": 0,
+      "warnings": [
+        "A mis-match of attributes on the inputs was detected.  Some attribute values may not be initialized to expected values, e.g.: uv, fbx_scale, Cd, fbx_translation, N, ..."
+      ],
+      "errors": []
+    },
+    {
+      "node": "merge7",
+      "type": "merge",
+      "inputs": [
+        "copytopoints8",
+        "copytopoints9"
+      ],
+      "active": true,
+      "points": 832,
+      "primitives": 432,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "mountain1",
+      "type": "file",
+      "inputs": [],
+      "active": true,
+      "points": 66,
+      "primitives": 66,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "mountain2",
+      "type": "file",
+      "inputs": [],
+      "active": true,
+      "points": 231,
+      "primitives": 231,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "mountain3",
+      "type": "file",
+      "inputs": [],
+      "active": true,
+      "points": 297,
+      "primitives": 297,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "mountain4",
+      "type": "file",
+      "inputs": [],
+      "active": true,
+      "points": 132,
+      "primitives": 132,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "null1",
+      "type": "null",
+      "inputs": [
+        "merge7"
+      ],
+      "active": true,
+      "points": 832,
+      "primitives": 432,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "pointreplicate1",
+      "type": "pointreplicate",
+      "inputs": [
+        "extractcentroid1"
+      ],
+      "active": true,
+      "points": 15,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "pointreplicate2",
+      "type": "pointreplicate",
+      "inputs": [
+        "attribwrangle8"
+      ],
+      "active": true,
+      "points": 32,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "port",
+      "type": "scatter::2.0",
+      "inputs": [
+        "grid1"
+      ],
+      "active": false
+    },
+    {
+      "node": "resample1",
+      "type": "resample",
+      "inputs": [
+        "CreateLine"
+      ],
+      "active": true,
+      "points": 566,
+      "primitives": 31,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter1",
+      "type": "scatter::2.0",
+      "inputs": [
+        "grid1"
+      ],
+      "active": true,
+      "points": 12,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter10",
+      "type": "scatter::2.0",
+      "inputs": [
+        "grid1"
+      ],
+      "active": true,
+      "points": 640,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter11",
+      "type": "scatter::2.0",
+      "inputs": [
+        "copytopoints5"
+      ],
+      "active": true,
+      "points": 1000,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter2",
+      "type": "scatter::2.0",
+      "inputs": [
+        "grid1"
+      ],
+      "active": true,
+      "points": 56,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter3",
+      "type": "scatter::2.0",
+      "inputs": [
+        "clusterpoints1"
+      ],
+      "active": true,
+      "points": 416,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter4",
+      "type": "scatter::2.0",
+      "inputs": [
+        "grid1"
+      ],
+      "active": true,
+      "points": 6,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter5",
+      "type": "scatter::2.0",
+      "inputs": [
+        "grid1"
+      ],
+      "active": true,
+      "points": 2,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter6",
+      "type": "scatter::2.0",
+      "inputs": [
+        "copytopoints5"
+      ],
+      "active": true,
+      "points": 1000,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter7",
+      "type": "scatter::2.0",
+      "inputs": [
+        "grid1"
+      ],
+      "active": true,
+      "points": 11,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter8",
+      "type": "scatter::2.0",
+      "inputs": [
+        "copytopoints4"
+      ],
+      "active": true,
+      "points": 1000,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "scatter9",
+      "type": "scatter::2.0",
+      "inputs": [
+        "copytopoints5"
+      ],
+      "active": true,
+      "points": 2,
+      "primitives": 0,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "smooth1",
+      "type": "smooth::2.0",
+      "inputs": [
+        "attribwrangle2"
+      ],
+      "active": true,
+      "points": 566,
+      "primitives": 31,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "sphere1",
+      "type": "sphere",
+      "inputs": [],
+      "active": true,
+      "points": 266,
+      "primitives": 288,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "sweep1",
+      "type": "sweep::2.0",
+      "inputs": [
+        "smooth1"
+      ],
+      "active": true,
+      "points": 1132,
+      "primitives": 535,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "transform1",
+      "type": "xform",
+      "inputs": [
+        "mountain1"
+      ],
+      "active": true,
+      "points": 66,
+      "primitives": 66,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "transform2",
+      "type": "xform",
+      "inputs": [
+        "mountain2"
+      ],
+      "active": true,
+      "points": 231,
+      "primitives": 231,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "transform3",
+      "type": "xform",
+      "inputs": [
+        "mountain3"
+      ],
+      "active": true,
+      "points": 297,
+      "primitives": 297,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "transform4",
+      "type": "xform",
+      "inputs": [
+        "mountain4"
+      ],
+      "active": true,
+      "points": 132,
+      "primitives": 132,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "transform5",
+      "type": "xform",
+      "inputs": [
+        "file1"
+      ],
+      "active": true,
+      "points": 32,
+      "primitives": 1,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "transform6",
+      "type": "xform",
+      "inputs": [
+        "box1"
+      ],
+      "active": true,
+      "points": 8,
+      "primitives": 6,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "tube1",
+      "type": "tube",
+      "inputs": [],
+      "active": true,
+      "points": 24,
+      "primitives": 12,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "tube2",
+      "type": "tube",
+      "inputs": [],
+      "active": true,
+      "points": 24,
+      "primitives": 12,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "tube3",
+      "type": "tube",
+      "inputs": [],
+      "active": true,
+      "points": 24,
+      "primitives": 12,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "tube4",
+      "type": "tube",
+      "inputs": [],
+      "active": true,
+      "points": 24,
+      "primitives": 12,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "village",
+      "type": "box",
+      "inputs": [],
+      "active": true,
+      "points": 8,
+      "primitives": 6,
+      "warnings": [],
+      "errors": []
+    },
+    {
+      "node": "village1",
+      "type": "box",
+      "inputs": [],
+      "active": true,
+      "points": 8,
+      "primitives": 6,
+      "warnings": [],
+      "errors": []
+    }
+  ]
+}

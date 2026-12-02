@@ -1,0 +1,11 @@
+{
+    "unity": "2022.3.62f3",
+    "device": "NVIDIA GeForce RTX 3080",
+    "note": "First sampled submitted frame with center terrain ray hit and >2% of pixels changed from empty scene at identical camera pose. Includes synchronous GPU readback; not display scan-out time.",
+    "width": 640,
+    "height": 360,
+    "changedPixels": 100911,
+    "rayHitTerrain": true,
+    "streamMs": 104.3495,
+    "readbackMs": 1.5957000000000002
+}

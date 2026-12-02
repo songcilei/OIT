@@ -1,0 +1,2360 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 804615ceb84784c4f88e885dd3fee7bd, type: 3}
+  m_Name: Scene Graph
+  m_EditorClassIdentifier: 
+  nodes:
+  - id: 5eac4ddc8a6141e2ae32dc9728a5db86
+    label: Plane
+    position: {x: -122.52041, y: 259.9974}
+    op: 0
+    inputs: []
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 170b94aeee234f86b98820c24bae244d
+    label: ScatterSurface
+    position: {x: 127.729614, y: 239.59145}
+    op: 6
+    inputs:
+    - 5eac4ddc8a6141e2ae32dc9728a5db86
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 6
+    count: 1000
+    relax: 2
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 98e45c3c962548e68cb191ce086b7dbe
+    label: CopyToPoints
+    position: {x: 851.4465, y: 300.86588}
+    op: 5
+    inputs:
+    - 87e39f6051894f178cabbac02b434070
+    - 9fe13b52772c4f17a39a2d8e19211738
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 2
+    distribution: 0
+    seed: 1
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+    - 1
+  - id: cfe81d074e534debab45c66be8b221d2
+    label: Cube
+    position: {x: 292.94733, y: 433.01248}
+    op: 0
+    inputs: []
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: ec27acc89312436ab019528d82db70f0
+    label: SceneOutput
+    position: {x: 1287.4218, y: 280.60623}
+    op: 22
+    inputs:
+    - 98e45c3c962548e68cb191ce086b7dbe
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 0b0d49328fc945b188ddedf755bc32bf
+    label: Sphere
+    position: {x: 292.77368, y: 549.4638}
+    op: 0
+    inputs: []
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 9fe13b52772c4f17a39a2d8e19211738
+    label: Merge
+    position: {x: 566.03217, y: 462.3583}
+    op: 4
+    inputs:
+    - cfe81d074e534debab45c66be8b221d2
+    - 0b0d49328fc945b188ddedf755bc32bf
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    - 
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 1
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 99077dbc8b9f4e9ab360f0dc7d605ebb
+    label: FilterByDistance
+    position: {x: 472.2634, y: 138.50363}
+    op: 10
+    inputs:
+    - 170b94aeee234f86b98820c24bae244d
+    - fe1b5b70f7eb432c9e954aa268924e3e
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 7eff2a95da2b4fbcb293544de19bbd30
+    label: Cube (1)
+    position: {x: -110.47159, y: 103.703964}
+    op: 0
+    inputs: []
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 1
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: fe1b5b70f7eb432c9e954aa268924e3e
+    label: ExtractCentroid
+    position: {x: 122.415665, y: 83.92758}
+    op: 12
+    inputs:
+    - 7eff2a95da2b4fbcb293544de19bbd30
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 348a86601bb549618500da8725bfe0a0
+    label: GlobalBlackboard
+    position: {x: -290.5373, y: -206.97505}
+    op: 24
+    inputs:
+    - 7fb6bb58712441548aba2dffc681346b
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: 4873049411551232000
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 7fb6bb58712441548aba2dffc681346b
+    label: SetLayerBlackboard
+    position: {x: -610.03735, y: -207.97505}
+    op: 26
+    inputs: []
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: 4873049411551232001
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: 87e39f6051894f178cabbac02b434070
+    label: FilterPointsByBlackboard
+    position: {x: 704.9352, y: 58.243332}
+    op: 28
+    inputs:
+    - 99077dbc8b9f4e9ab360f0dc7d605ebb
+    - be3d0cc30917417daec4a483ff92baea
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: -2
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  - id: be3d0cc30917417daec4a483ff92baea
+    label: GetBlackboard
+    position: {x: 480.6855, y: 35.19632}
+    op: 27
+    inputs: []
+    asset: {fileID: 0}
+    prefabSet:
+      rid: -2
+    board:
+      rid: -2
+    image:
+      rid: -2
+    paint:
+      rid: -2
+    read:
+      rid: 4873049414865780738
+    includeChildren: 1
+    liveWorldMesh: 0
+    filterAttribute: 0
+    comparison: 0
+    compareVector: {x: 0, y: 0, z: 0}
+    compareColor: {r: 1, g: 1, b: 1, a: 1}
+    writeRotation: 0
+    writeScale: 0
+    shape: 0
+    merge: 0
+    choice: 0
+    distribution: 0
+    seed: 0
+    count: 10
+    relax: 0
+    iterations: 1
+    segments: 12
+    rows: 10
+    columns: 10
+    radius: 0.5
+    topRadius: 0.5
+    length: 0.1
+    strength: 0.38
+    frequency: 1
+    density: 1
+    threshold: 1
+    planeOffset: 0
+    translate: {x: 0, y: 0, z: 0}
+    rotation: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+    normal: {x: 0, y: 0, z: 1}
+    densityMode: 0
+    useCluster: 0
+    randomYaw: 0
+    randomScale: 0
+    writeColor: 0
+    projectY: 0
+    retainParents: 0
+    avoidMutual: 1
+    invert: 0
+    yawRange: {x: 0, y: 360}
+    scaleRange: {x: 0.75, y: 1.25}
+    color: {r: 1, g: 1, b: 1, a: 1}
+    weights:
+    - 1
+  output: ec27acc89312436ab019528d82db70f0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4873049411551232000
+      type: {class: BoardGrid, ns: PdgWorld.Sop, asm: PdgWorld.Runtime}
+      data:
+        updateMode: 1
+        snapshot:
+          rid: 4873049414865780737
+        originXZ: {x: 0, y: 0}
+        cellSize: 1
+        layers:
+        - id: fc2e8e9db2044f9db5fc8b8078c57f8f
+          name: Layer
+          type: 0
+    - rid: 4873049411551232001
+      type: {class: BoardPaint, ns: PdgWorld.Sop, asm: PdgWorld.Runtime}
+      data:
+        brushBool: 1
+        brushEntries: []
+        marks:
+        - cell: {x: -39, y: 45}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 44}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 43}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 42}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 41}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 39}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 40}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 40}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 41}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 42}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 43}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 44}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 45}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 45}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 44}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 43}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 42}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 41}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 41}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 40}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 39}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 38}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 37}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -34, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -35, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 37}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 38}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 40}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 39}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 39}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 38}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 37}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -35, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -34, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -35, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 38}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 37}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -35, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -34, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -35, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -35, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 38}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 38}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 37}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 37}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 37}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 37}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 36}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 35}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 22}
+          flag: 1
+          entries: []
+        - cell: {x: -36, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 34}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -37, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 33}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 32}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 22}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 31}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -38, y: 21}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 21}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 22}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 22}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 21}
+          flag: 1
+          entries: []
+        - cell: {x: -39, y: 19}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 19}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 20}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 22}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 30}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 29}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 28}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 21}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 22}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 20}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 18}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 19}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 21}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 27}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 26}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 22}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 20}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 19}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 21}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 22}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 20}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 18}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 15}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 17}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 21}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 25}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 24}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 23}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 19}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 17}
+          flag: 1
+          entries: []
+        - cell: {x: -40, y: 12}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 12}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 13}
+          flag: 1
+          entries: []
+        - cell: {x: -41, y: 14}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 14}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 15}
+          flag: 1
+          entries: []
+        - cell: {x: -42, y: 16}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 16}
+          flag: 1
+          entries: []
+        - cell: {x: -43, y: 18}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 18}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 19}
+          flag: 1
+          entries: []
+        - cell: {x: -44, y: 20}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 20}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 21}
+          flag: 1
+          entries: []
+        - cell: {x: -45, y: 22}
+          flag: 1
+          entries: []
+        - cell: {x: -46, y: 22}
+          flag: 1
+          entries: []
+    - rid: 4873049414865780737
+      type: {class: BoardBake, ns: PdgWorld.Sop, asm: PdgWorld.Runtime}
+      data:
+        origin: {x: 0, y: 0}
+        size: 1
+        definitions:
+        - id: fc2e8e9db2044f9db5fc8b8078c57f8f
+          name: Layer
+          type: 0
+        layers:
+        - image:
+            rid: -2
+          marks:
+          - cell: {x: -39, y: 45}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 44}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 43}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 42}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 41}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 39}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 40}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 40}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 41}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 42}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 43}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 44}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 45}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 45}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 44}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 43}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 42}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 41}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 41}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 40}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 39}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 38}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 37}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -34, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -35, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 37}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 38}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 40}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 39}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 39}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 38}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 37}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -35, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -34, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -35, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 38}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 37}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -35, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -34, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -35, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -35, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 38}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 38}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 37}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 37}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 37}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 37}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 36}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 35}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 22}
+            flag: 1
+            entries: []
+          - cell: {x: -36, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 34}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -37, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 33}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 32}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 22}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 31}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -38, y: 21}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 21}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 22}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 22}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 21}
+            flag: 1
+            entries: []
+          - cell: {x: -39, y: 19}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 19}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 20}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 22}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 30}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 29}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 28}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 21}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 22}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 20}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 18}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 19}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 21}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 27}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 26}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 22}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 20}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 19}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 21}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 22}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 20}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 18}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 15}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 17}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 21}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 25}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 24}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 23}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 19}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 17}
+            flag: 1
+            entries: []
+          - cell: {x: -40, y: 12}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 12}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 13}
+            flag: 1
+            entries: []
+          - cell: {x: -41, y: 14}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 14}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 15}
+            flag: 1
+            entries: []
+          - cell: {x: -42, y: 16}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 16}
+            flag: 1
+            entries: []
+          - cell: {x: -43, y: 18}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 18}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 19}
+            flag: 1
+            entries: []
+          - cell: {x: -44, y: 20}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 20}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 21}
+            flag: 1
+            entries: []
+          - cell: {x: -45, y: 22}
+            flag: 1
+            entries: []
+          - cell: {x: -46, y: 22}
+            flag: 1
+            entries: []
+    - rid: 4873049414865780738
+      type: {class: BoardRead, ns: PdgWorld.Sop, asm: PdgWorld.Runtime}
+      data:
+        boardId: 348a86601bb549618500da8725bfe0a0
+        layerId: fc2e8e9db2044f9db5fc8b8078c57f8f
+        key: r
+        text: 
+        query: 0
+        comparison: 4
+        threshold: 0
+        invert: 1

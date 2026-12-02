@@ -1,0 +1,134 @@
+{
+  "unity": "2022.3.62f3",
+  "tool": "0.3.0",
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "PdgWorld.Tests.MetricsTests.RejectsEmptyPhase",
+      "result": "Passed",
+      "seconds": 0.007186
+    },
+    {
+      "name": "PdgWorld.Tests.MetricsTests.SummaryUsesNearestRankAndSumsOnlyDeltas",
+      "result": "Passed",
+      "seconds": 0.003654
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.BinarySdkOperatorBakesAndScopesUpdates",
+      "result": "Passed",
+      "seconds": 0.051134
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.CoarseIndependentStorageAndFineEdgeSamples",
+      "result": "Passed",
+      "seconds": 0.024065
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.CustomMultiInputTerrainCanConsumeLegacyPoints",
+      "result": "Passed",
+      "seconds": 0.002446
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.CustomRegistrationSnapshotsParametersAndInvalidatesOnlyItsBranch",
+      "result": "Passed",
+      "seconds": 0.004293
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.ImportedSplitVerticesAttributesSubgraphAndTopologyRoundTrip",
+      "result": "Passed",
+      "seconds": 0.022219
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.OneSplineDrivesTerrainRibbonAndThreeScatterKinds",
+      "result": "Passed",
+      "seconds": 0.004719
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.OverlayReopensWithoutRewritingBasePack",
+      "result": "Passed",
+      "seconds": 0.040721
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.PrimeResolutionTransitionsContainBothSetsOfEdgeBreakpoints",
+      "result": "Passed",
+      "seconds": 0.004456
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.QuotaOnlyEvictsOwnedShardPagesOldestFirst",
+      "result": "Passed",
+      "seconds": 0.003225
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.ShippedMeshDemoHasSplitUVsAndRendersTwoVertexColors",
+      "result": "Passed",
+      "seconds": 0.00309
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.SubgraphTakesCallerMeshAndPreservesDependencyKeys",
+      "result": "Passed",
+      "seconds": 0.002502
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.V1GraphAndLegacyPackRemainReadable",
+      "result": "Passed",
+      "seconds": 0.002437
+    },
+    {
+      "name": "PdgWorld.Tests.PipelineTests.WrongPortsCyclesAndInvalidProgramsFailBeforeBake",
+      "result": "Passed",
+      "seconds": 0.000924
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.CancelDoesNotReplacePublishedPack",
+      "result": "Passed",
+      "seconds": 0.02358
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.CompileRejectsBadGraphs",
+      "result": "Passed",
+      "seconds": 0.001187
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.CustomKernelAndFormula",
+      "result": "Passed",
+      "seconds": 0.001255
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.DemoAssetsResolveAfterImport",
+      "result": "Passed",
+      "seconds": 0.001027
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.DeterministicAndRoadCleared",
+      "result": "Passed",
+      "seconds": 0.001451
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.DiskReuseAndStandalonePack",
+      "result": "Passed",
+      "seconds": 0.021431
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.MillionCandidateBenchmark",
+      "result": "Passed",
+      "seconds": 0.14075
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.ScopedCacheKeys",
+      "result": "Passed",
+      "seconds": 0.00124
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.SharedEdgesAndIndependentCornerWrites",
+      "result": "Passed",
+      "seconds": 0.001125
+    },
+    {
+      "name": "PdgWorld.Tests.WorldTests.WindowKeyReuseNeverChangesPersistedIdentity",
+      "result": "Passed",
+      "seconds": 0.004366
+    }
+  ]
+}

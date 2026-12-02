@@ -1,0 +1,929 @@
+{
+    "unity": "2022.3.62f3",
+    "device": "NVIDIA GeForce RTX 3080",
+    "scene": "Assets/PDG/Samples/TestGenerate/TestGenerate.unity",
+    "meshSHA256": "6A870F62819DD1426DAD65B7F991A4A787A6AB41DE1953FB5E9974CAD16AACEA",
+    "nodes": [
+        {
+            "label": "grid1 · ground",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 162
+        },
+        {
+            "label": "file1 · lakeWater",
+            "op": "GetAsset",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 30
+        },
+        {
+            "label": "transform · lakeWater",
+            "op": "Transform",
+            "sources": [
+                "file1 · lakeWater"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 30
+        },
+        {
+            "label": "scatter5",
+            "op": "ScatterSurface",
+            "sources": [
+                "grid1 · ground"
+            ],
+            "points": 2,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "attribwrangle5",
+            "op": "PointAttributes",
+            "sources": [
+                "scatter5"
+            ],
+            "points": 2,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "copytopoints5",
+            "op": "CopyToPoints",
+            "sources": [
+                "attribwrangle5",
+                "transform · lakeWater"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 2,
+            "triangles": 60
+        },
+        {
+            "label": "scatter6",
+            "op": "ScatterSurface",
+            "sources": [
+                "copytopoints5"
+            ],
+            "points": 1000,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "scatter11",
+            "op": "ScatterSurface",
+            "sources": [
+                "copytopoints5"
+            ],
+            "points": 1000,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "box1",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 12
+        },
+        {
+            "label": "transform6",
+            "op": "Transform",
+            "sources": [
+                "box1"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 12
+        },
+        {
+            "label": "extractcentroid1",
+            "op": "ExtractCentroid",
+            "sources": [
+                "transform6"
+            ],
+            "points": 1,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "pointreplicate1",
+            "op": "PointReplicate",
+            "sources": [
+                "extractcentroid1"
+            ],
+            "points": 15,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "attribwrangle8",
+            "op": "FilterByDistance",
+            "sources": [
+                "pointreplicate1",
+                "scatter11"
+            ],
+            "points": 15,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "village1",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 12
+        },
+        {
+            "label": "copytopoints8",
+            "op": "CopyToPoints",
+            "sources": [
+                "attribwrangle8",
+                "village1"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 15,
+            "triangles": 180
+        },
+        {
+            "label": "pointreplicate2",
+            "op": "PointReplicate",
+            "sources": [
+                "attribwrangle8"
+            ],
+            "points": 60,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "tube4",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 44
+        },
+        {
+            "label": "copytopoints9",
+            "op": "CopyToPoints",
+            "sources": [
+                "pointreplicate2",
+                "tube4"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 60,
+            "triangles": 2640
+        },
+        {
+            "label": "merge7",
+            "op": "Merge",
+            "sources": [
+                "copytopoints8",
+                "copytopoints9"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 75,
+            "triangles": 2820
+        },
+        {
+            "label": "merge6",
+            "op": "Merge",
+            "sources": [
+                "scatter6",
+                "pointreplicate1"
+            ],
+            "points": 1015,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "scatter1",
+            "op": "ScatterSurface",
+            "sources": [
+                "grid1 · ground"
+            ],
+            "points": 12,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "attribwrangle1",
+            "op": "PointAttributes",
+            "sources": [
+                "scatter1"
+            ],
+            "points": 12,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "tube1",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 22
+        },
+        {
+            "label": "ROVM1",
+            "op": "FilterByDistance",
+            "sources": [
+                "attribwrangle1",
+                "merge6"
+            ],
+            "points": 10,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "copytopoints1",
+            "op": "CopyToPoints",
+            "sources": [
+                "ROVM1",
+                "tube1"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 10,
+            "triangles": 220
+        },
+        {
+            "label": "mountain1",
+            "op": "GetAsset",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 124
+        },
+        {
+            "label": "transform · mountain_1",
+            "op": "Transform",
+            "sources": [
+                "mountain1"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 124
+        },
+        {
+            "label": "mountain2",
+            "op": "GetAsset",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 434
+        },
+        {
+            "label": "transform · mountain_2",
+            "op": "Transform",
+            "sources": [
+                "mountain2"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 434
+        },
+        {
+            "label": "mountain3",
+            "op": "GetAsset",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 558
+        },
+        {
+            "label": "transform · mountain_3",
+            "op": "Transform",
+            "sources": [
+                "mountain3"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 558
+        },
+        {
+            "label": "mountain4",
+            "op": "GetAsset",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 248
+        },
+        {
+            "label": "transform · mountain_4",
+            "op": "Transform",
+            "sources": [
+                "mountain4"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 248
+        },
+        {
+            "label": "merge3",
+            "op": "Merge",
+            "sources": [
+                "transform · mountain_1",
+                "transform · mountain_2",
+                "transform · mountain_3",
+                "transform · mountain_4"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 4,
+            "triangles": 1364
+        },
+        {
+            "label": "scatter4",
+            "op": "ScatterSurface",
+            "sources": [
+                "grid1 · ground"
+            ],
+            "points": 6,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "attribwrangle4",
+            "op": "PointAttributes",
+            "sources": [
+                "scatter4"
+            ],
+            "points": 6,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "attribfrompieces1",
+            "op": "AssignPiece",
+            "sources": [
+                "attribwrangle4",
+                "merge3"
+            ],
+            "points": 6,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "ROVM4",
+            "op": "FilterByDistance",
+            "sources": [
+                "attribfrompieces1",
+                "merge6"
+            ],
+            "points": 6,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "copytopoints4",
+            "op": "CopyToPoints",
+            "sources": [
+                "ROVM4",
+                "merge3"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 6,
+            "triangles": 1922
+        },
+        {
+            "label": "scatter8",
+            "op": "ScatterSurface",
+            "sources": [
+                "copytopoints4"
+            ],
+            "points": 1000,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "attribwrangle6",
+            "op": "PointAttributes",
+            "sources": [
+                "scatter8"
+            ],
+            "points": 1000,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "merge5",
+            "op": "Merge",
+            "sources": [
+                "scatter1",
+                "attribwrangle6",
+                "merge6"
+            ],
+            "points": 2027,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "scatter2",
+            "op": "ScatterSurface",
+            "sources": [
+                "grid1 · ground"
+            ],
+            "points": 56,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "ROVM",
+            "op": "FilterByDistance",
+            "sources": [
+                "scatter2",
+                "merge5"
+            ],
+            "points": 25,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "village",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 12
+        },
+        {
+            "label": "copytopoints2",
+            "op": "CopyToPoints",
+            "sources": [
+                "ROVM",
+                "village"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 25,
+            "triangles": 300
+        },
+        {
+            "label": "checkNextPoint + CreateLine",
+            "op": "ConnectNearest",
+            "sources": [
+                "ROVM"
+            ],
+            "points": 0,
+            "curves": 25,
+            "curveSamples": 50,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "resample1",
+            "op": "ResampleCurve",
+            "sources": [
+                "checkNextPoint + CreateLine"
+            ],
+            "points": 0,
+            "curves": 25,
+            "curveSamples": 515,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "attribwrangle2",
+            "op": "NoiseOffset",
+            "sources": [
+                "resample1"
+            ],
+            "points": 0,
+            "curves": 25,
+            "curveSamples": 515,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "smooth1",
+            "op": "SmoothCurve",
+            "sources": [
+                "attribwrangle2"
+            ],
+            "points": 0,
+            "curves": 25,
+            "curveSamples": 515,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "sweep1",
+            "op": "SweepRibbon",
+            "sources": [
+                "smooth1"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 25,
+            "triangles": 980
+        },
+        {
+            "label": "road reference points",
+            "op": "CurvePoints",
+            "sources": [
+                "smooth1"
+            ],
+            "points": 515,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "merge2",
+            "op": "Merge",
+            "sources": [
+                "scatter1",
+                "road reference points",
+                "scatter6"
+            ],
+            "points": 1527,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "clusterpoints1",
+            "op": "ClusterPoints",
+            "sources": [
+                "grid1 · ground"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 162
+        },
+        {
+            "label": "scatter3",
+            "op": "ScatterSurface",
+            "sources": [
+                "clusterpoints1"
+            ],
+            "points": 416,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "Cd.r <= 1",
+            "op": "FilterByAttribute",
+            "sources": [
+                "scatter3"
+            ],
+            "points": 416,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "attribwrangle3",
+            "op": "FilterByDistance",
+            "sources": [
+                "Cd.r <= 1",
+                "merge2"
+            ],
+            "points": 322,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "tube2",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 44
+        },
+        {
+            "label": "copytopoints3",
+            "op": "CopyToPoints",
+            "sources": [
+                "attribwrangle3",
+                "tube2"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 322,
+            "triangles": 14168
+        },
+        {
+            "label": "scatter7",
+            "op": "ScatterSurface",
+            "sources": [
+                "grid1 · ground"
+            ],
+            "points": 11,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "ROVM2",
+            "op": "FilterByDistance",
+            "sources": [
+                "scatter7",
+                "merge5"
+            ],
+            "points": 5,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "sphere1",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 228
+        },
+        {
+            "label": "copytopoints6",
+            "op": "CopyToPoints",
+            "sources": [
+                "ROVM2",
+                "sphere1"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 5,
+            "triangles": 1140
+        },
+        {
+            "label": "scatter9",
+            "op": "ScatterSurface",
+            "sources": [
+                "copytopoints5"
+            ],
+            "points": 2,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "attribwrangle7",
+            "op": "PointAttributes",
+            "sources": [
+                "scatter9"
+            ],
+            "points": 2,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "tube3",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 44
+        },
+        {
+            "label": "copytopoints7",
+            "op": "CopyToPoints",
+            "sources": [
+                "attribwrangle7",
+                "tube3"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 2,
+            "triangles": 88
+        },
+        {
+            "label": "scatter10",
+            "op": "ScatterSurface",
+            "sources": [
+                "grid1 · ground"
+            ],
+            "points": 640,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 0,
+            "triangles": 0
+        },
+        {
+            "label": "box2",
+            "op": "Primitive",
+            "sources": [],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 1,
+            "triangles": 12
+        },
+        {
+            "label": "copytopoints10",
+            "op": "CopyToPoints",
+            "sources": [
+                "scatter10",
+                "box2"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 640,
+            "triangles": 7680
+        },
+        {
+            "label": "placed box vertices",
+            "op": "GeometryView",
+            "sources": [
+                "copytopoints10"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 640,
+            "triangles": 7680
+        },
+        {
+            "label": "ROVM3",
+            "op": "DeleteNearVertices",
+            "sources": [
+                "placed box vertices",
+                "merge5"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 321,
+            "triangles": 3790
+        },
+        {
+            "label": "merge1",
+            "op": "Merge",
+            "sources": [
+                "copytopoints2",
+                "grid1 · ground",
+                "copytopoints1",
+                "sweep1",
+                "copytopoints3",
+                "copytopoints4",
+                "copytopoints5",
+                "copytopoints6",
+                "copytopoints7",
+                "ROVM3",
+                "merge7"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 794,
+            "triangles": 25650
+        },
+        {
+            "label": "clip1 · Z >= -5",
+            "op": "ClipPlane",
+            "sources": [
+                "merge1"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 794,
+            "triangles": 25582
+        },
+        {
+            "label": "SceneOutput",
+            "op": "SceneOutput",
+            "sources": [
+                "clip1 · Z >= -5"
+            ],
+            "points": 0,
+            "curves": 0,
+            "curveSamples": 0,
+            "pieces": 794,
+            "triangles": 25582
+        }
+    ],
+    "firstGenerateMs": 143.15210000000003,
+    "secondGenerateMs": 117.4843,
+    "meshCount": 1,
+    "vertices": 76746,
+    "triangles": 25582,
+    "changedPixels": 139251,
+    "width": 800,
+    "height": 600,
+    "minZ": -5.0,
+    "repeatIdentical": true,
+    "oldResourcesReleased": true,
+    "clearReleased": true,
+    "unrelatedObjectsIntact": true,
+    "errors": []
+}

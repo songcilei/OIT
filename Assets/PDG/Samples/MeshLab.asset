@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11a790d133ac4c00ac65c8998fee2ed3, type: 3}
+  m_Name: MeshLab
+  m_EditorClassIdentifier: 
+  schema: 2
+  seed: 1234
+  tiles: 2
+  tileSize: 32
+  resolution: 16
+  geometry: {fileID: 9135498791723245855}
+  roadA: {x: 10, y: 20}
+  roadB: {x: 175, y: 110}
+  foliage: {r: 0.13, g: 0.39, b: 0.18, a: 1}
+  nodes:
+  - id: 72b41477c91e46f5aa38b7dbd298a016
+    input: 
+    op: 0
+    position: {x: 20, y: 60}
+    value: 0
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+  - id: 96a213f4a35a40f2b5a00ad736bcccb4
+    input: 72b41477c91e46f5aa38b7dbd298a016
+    op: 1
+    position: {x: 210, y: 60}
+    value: 3
+    expression: '@P.y=0'
+    extension: {fileID: 0}
+  - id: 3f6e0470b1274878902dcfbece8582e9
+    input: 96a213f4a35a40f2b5a00ad736bcccb4
+    op: 2
+    position: {x: 400, y: 30}
+    value: 3
+    expression: '@uv.x = @uv.x'
+    extension: {fileID: 0}
+  - id: 9013495c93884581b4a3bff9df377da3
+    input: 3f6e0470b1274878902dcfbece8582e9
+    op: 3
+    position: {x: 590, y: 30}
+    value: 3
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+  - id: 4830015a4e8a42599ebd74459409dbda
+    input: 96a213f4a35a40f2b5a00ad736bcccb4
+    op: 4
+    position: {x: 400, y: 150}
+    value: 24
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+  - id: 6c95d7e8233742a5b708b02d057755a9
+    input: 4830015a4e8a42599ebd74459409dbda
+    op: 5
+    position: {x: 590, y: 150}
+    value: 3
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+  - id: 471448bf44af4e90b68653e59252929a
+    input: 6c95d7e8233742a5b708b02d057755a9
+    op: 6
+    position: {x: 780, y: 150}
+    value: 3
+    expression: '@density=0'
+    extension: {fileID: 0}
+  - id: d88278b37ee649e8a2d785be2796f4ab
+    input: 471448bf44af4e90b68653e59252929a
+    op: 8
+    position: {x: 970, y: 150}
+    value: 3
+    expression: '@density = @density * 0.45'
+    extension: {fileID: 0}
+--- !u!114 &9135498791723245855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b925d11355bc6b4bbe84f1b5d17aaec, type: 3}
+  m_Name: Imported mesh attributes
+  m_EditorClassIdentifier: 
+  nodes:
+  - position: {x: 0, y: 0}
+    placed: 0
+    op: 7
+    inputs: 
+    width: 3
+    knots: []
+    tile: {x: 0, y: 0}
+    mesh: {fileID: -2432090755550338912, guid: 32295520d426a1f4a8deaffb225c3886, type: 3}
+    code: '@P=@P+@N*0.1; @Cd=select(@P.y>0,vec(1,0,0),vec(0,1,0));'
+    extension: {fileID: 0}
+    subgraph: {fileID: 0}
+    subOutput: 0
+    argumentIndex: 0
+    argumentType: 0
+  - position: {x: 0, y: 0}
+    placed: 0
+    op: 8
+    inputs: 00000000
+    width: 3
+    knots: []
+    tile: {x: 0, y: 0}
+    mesh: {fileID: 0}
+    code: '@weight=select(@P.y>4,0.9,0.2); @P=@P+@N*@weight+vec(16,0,16); @Cd=select(@P.y>4,vec(0.96,0.42,0.06),vec(0.04,0.55,0.72));
+      @keep=@P.y>2;'
+    extension: {fileID: 0}
+    subgraph: {fileID: 0}
+    subOutput: 0
+    argumentIndex: 0
+    argumentType: 0
+  - position: {x: 0, y: 0}
+    placed: 0
+    op: 9
+    inputs: 01000000
+    width: 3
+    knots: []
+    tile: {x: 0, y: 0}
+    mesh: {fileID: 0}
+    code: '@P=@P+@N*0.1; @Cd=select(@P.y>0,vec(1,0,0),vec(0,1,0));'
+    extension: {fileID: 0}
+    subgraph: {fileID: 0}
+    subOutput: 0
+    argumentIndex: 0
+    argumentType: 0
+  heightOutput: -1
+  pointsOutput: -1
+  meshOutput: 1

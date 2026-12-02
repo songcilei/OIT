@@ -1,0 +1,14 @@
+{
+    "tool": "0.3.0",
+    "unity": "2022.3.62f3",
+    "deviceNote": "OS file cache uncontrolled; one shuffled read of every payload, checksum + decode; not raw SSD bandwidth.",
+    "format": 2,
+    "tiles": 32,
+    "pages": 3072,
+    "bytes": 6793762,
+    "elapsedMs": 57.7639,
+    "MiBPerSecond": 112.1641082263621,
+    "averageMs": 0.018803352864583336,
+    "p95Ms": 0.0269,
+    "p99Ms": 0.2883
+}

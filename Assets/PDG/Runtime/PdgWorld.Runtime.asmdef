@@ -1,0 +1,1 @@
+{"name":"PdgWorld.Runtime","rootNamespace":"PdgWorld","references":["Unity.Burst","Unity.Mathematics","Unity.Collections"],"allowUnsafeCode":true}

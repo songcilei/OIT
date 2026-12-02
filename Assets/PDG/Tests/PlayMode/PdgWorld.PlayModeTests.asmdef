@@ -1,0 +1,5 @@
+{
+    "name": "PdgWorld.PlayModeTests",
+    "references": ["PdgWorld.Runtime"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}
