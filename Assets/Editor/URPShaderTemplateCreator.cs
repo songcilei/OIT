@@ -287,6 +287,11 @@ public static class URPShaderTemplateCreator
             SAMPLER(sampler_BaseMap);
             TEXTURE2D(_BumpMap);
             SAMPLER(sampler_BumpMap);
+            TEXTURE2D(_MetalTex);
+            SAMPLER(sampler_MetalTex);
+            TEXTURE2D(_SmoothTex);
+            SAMPLER(sampler_SmoothTex);
+
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
