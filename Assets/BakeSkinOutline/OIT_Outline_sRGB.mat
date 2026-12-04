@@ -30,7 +30,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _OutlineDecodeSRGB: 1
-    - _OutlineWidth: 0.133
+    - _OutlineWidth: 0.089
     m_Colors:
     - _BaseColor: {r: 0.3773585, g: 0.3773585, b: 0.3773585, a: 1}
     - _OutlineColor: {r: 0.04, g: 0.025, b: 0.06, a: 1}
