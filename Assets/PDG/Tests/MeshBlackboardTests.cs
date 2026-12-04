@@ -43,6 +43,45 @@ namespace PdgWorld.Tests
             grid.mapTileCells=2;Assert.Throws<InvalidOperationException>(()=>BoardBake.BakeLayer(graph,board,def.id,host));Assert.AreEqual(6,new BoardDebugView(graph,board).mapStep);
             BoardBake.Bake(graph,board,host);Assert.AreEqual(4,grid.snapshot.MeshFootprint(def.id).CellCount);
         }
+        [Test] public void ScatterBlackboardUsesLargePublishedMeshTilesWithoutExpandingBaseCells()
+        {
+            var scatter=N(SopOp.ScatterBlackboard,read);scatter.count=240;board.board.mapTileCells=2048;
+            root.transform.position=new Vector3(-100,0,-100);BoardBake.Bake(graph,board,host);
+            Assert.AreEqual(2048L*2048,board.board.snapshot.MeshFootprint(read.read.layerId).CellCount);
+            host.Bind(source.id,null);var mask=Read();
+            foreach(BoardScatterMode mode in Enum.GetValues(typeof(BoardScatterMode))){scatter.boardScatterMode=mode;
+                var pts=new SopCook(graph,host).Run(scatter.id).points;Assert.AreEqual(scatter.count,pts.Count);
+                var tiles=pts.Select(p=>new Vector2Int(Mathf.FloorToInt(p.v.p.x/2048),Mathf.FloorToInt(p.v.p.z/2048))).Distinct().ToArray();
+                Assert.AreEqual(mode==BoardScatterMode.OuterBand?4:1,tiles.Length);
+                foreach(var pt in pts)Assert.AreEqual(mode!=BoardScatterMode.OuterBand,mask.Contains(pt.v.p));
+                foreach(var tile in tiles)Assert.AreEqual(mode==BoardScatterMode.OuterBand?1:0,Math.Abs(tile.x+1)+Math.Abs(tile.y+1));
+            }
+        }
+        [TestCase(BoardLayerType.Bool)][TestCase(BoardLayerType.Dictionary)]
+        public void WiredGeometryProjectsLikeHierarchyAndBakesIndependently(BoardLayerType type)
+        {
+            var grid=board.board;grid.cellSize=.5f;grid.mapTileCells=2;grid.originXZ=new Vector2(-7.5f,3.25f);
+            host.transform.SetPositionAndRotation(new Vector3(12,8,-5),Quaternion.Euler(0,90,0));host.transform.localScale=new Vector3(2,1,3);
+            root.transform.SetParent(host.transform,false);root.transform.localPosition=new Vector3(1.125f,7,-2.375f);
+            var asset=N(SopOp.GetAsset);asset.asset=mesh;var move=N(SopOp.Transform,asset);move.translate=root.transform.localPosition;
+            var projection=N(SopOp.SetLayerFromGeometryBlackboard,move);projection.meshLayer.dictionaryKey="occupied";
+            Assert.AreEqual(1,projection.Ports);Assert.True(projection.Accepts(0,Kind.Geometry));Assert.False(projection.Accepts(0,Kind.Points));Assert.True(board.Accepts(0,projection.Output));
+            grid.layers[0].type=type;read.read.key="occupied";read.read.query=BoardQuery.BoolIsTrue;
+            grid.updateMode=BoardUpdateMode.Live;
+            var reference=Read(); board.inputs[0]=projection.id;
+            var live=Read(); BoardBake.BakeLayer(graph,board,grid.layers[0].id,host);var baked=Read();var foot=grid.snapshot.MeshFootprint(grid.layers[0].id);
+            Assert.Greater(foot.CellCount,0);int inside=0,outside=0;
+            for(int z=foot.Min.y-2;z<=foot.Max.y+2;z++)for(int x=foot.Min.x-2;x<=foot.Max.x+2;x++) {
+                var point=grid.Lattice.Corner(x,z)+new Vector3(.25f,100,.25f);bool expected=reference.Contains(point);
+                Assert.AreEqual(expected,live.Contains(point));Assert.AreEqual(expected,baked.Contains(point));if(expected)inside++;else outside++;
+            }
+            Assert.AreEqual(foot.CellCount,inside);Assert.Greater(outside,0);
+            var debug=new BoardDebugView(graph,board);Assert.IsNotEmpty(debug.fills);
+            var saved=grid.snapshot;projection.inputs[0]=null;Assert.Throws<InvalidOperationException>(()=>BoardBake.Bake(graph,board,host));Assert.AreSame(saved,grid.snapshot);
+            Assert.AreSame(baked.Layer,Read().Layer,"Manual reads do not cook disconnected geometry");
+            projection.inputs[0]=move.id;move.translate+=Vector3.right*50;BoardBake.Bake(graph,board,host);var shifted=grid.snapshot.MeshFootprint(grid.layers[0].id);Assert.AreNotEqual(foot.Min,shifted.Min);
+            var scatter=N(SopOp.ScatterBlackboard,read);scatter.count=20;var cook=new SopCook(graph,host);var pts=cook.Run(scatter.id).points;Assert.AreEqual(20,pts.Count);Assert.True(pts.All(p=>cook.Run(read.id).mask.Contains(host.transform.TransformPoint(p.v.p))));
+        }
         [Test] public void TriangleRowsNotAabbOrVertexStampAndIgnoreY()
         {
             board.board.originXZ=new Vector2(5,-7);board.board.cellSize=2;

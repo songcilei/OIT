@@ -25,7 +25,7 @@ namespace PdgWorld.Sop
         {
             get { switch(op) {
                 case SopOp.Transform: return translation;
-                case SopOp.ScatterSurface: return scatter;
+                case SopOp.ScatterBlackboard: case SopOp.ScatterSurface: return scatter;
                 case SopOp.PointReplicate: return countSeed;
                 case SopOp.ClusterPoints: return cluster;
                 case SopOp.CopyToPoints: case SopOp.GetAssets: case SopOp.PointAttributes: case SopOp.AssignPiece: return seedOnly;

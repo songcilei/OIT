@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
 using PdgWorld.Editor;
+using PdgWorld.Sop;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -10,6 +11,38 @@ namespace PdgWorld.Tests
 {
     public sealed class CanvasTests
     {
+        [UnityTest] public IEnumerator SopKeyboardPasteAtPointerAndDelete()
+        {
+            if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null) Assert.Ignore("Needs editor GUI");
+            var g=ScriptableObject.CreateInstance<SceneSopGraph>(); var w=ScriptableObject.CreateInstance<SceneSopWindow>();
+            try {
+                var source=g.Add(SopOp.Primitive,"box",Vector2.zero);
+                w.Bind(g); w.position=new Rect(60,60,1120,640); w.ShowUtility(); w.Focus(); w.Repaint();
+                double limit=EditorApplication.timeSinceStartup+5; while(w.CanvasCenter==Vector2.zero && EditorApplication.timeSinceStartup<limit) yield return null;
+                void Mouse(EventType type,Vector2 at)=>w.SendEvent(new Event{type=type,button=0,mousePosition=w.WindowPoint(at)});
+                void Key(KeyCode code,bool ctrl=false)=>w.SendEvent(new Event{type=EventType.KeyDown,keyCode=code,control=ctrl});
+                var title=new Vector2(30,12); Mouse(EventType.MouseDown,title); Mouse(EventType.MouseUp,title); Key(KeyCode.C,true);
+                var at=w.CanvasCenter+new Vector2(50,80); Mouse(EventType.MouseMove,at); Undo.IncrementCurrentGroup(); Key(KeyCode.V,true);
+                Assert.AreEqual(2,g.nodes.Count); Assert.AreNotEqual(source.id,g.nodes[1].id); Assert.Less((at-g.nodes[1].position).magnitude,.02f);
+                Assert.AreEqual(1,w.SelectedIndex); Undo.FlushUndoRecordObjects(); Undo.IncrementCurrentGroup(); Key(KeyCode.Delete);
+                Assert.AreEqual(1,g.nodes.Count); Assert.AreEqual(source.id,g.nodes[0].id); Undo.FlushUndoRecordObjects(); Undo.PerformUndo(); Assert.AreEqual(2,g.nodes.Count);
+            } finally { w.Close(); Object.DestroyImmediate(g); }
+        }
+
+        [Test] public void SopClipboardIsDeepAndRemapsLoopAndPrefabReferences()
+        {
+            var g=ScriptableObject.CreateInstance<SceneSopGraph>(); var w=ScriptableObject.CreateInstance<SceneSopWindow>(); var go=new GameObject("source");
+            try {
+                w.Bind(g); var a=g.Add(SopOp.GetAssets,"prefabs",Vector2.zero); a.prefabSet.entries.Add(new WeightedPrefab{prefab=go,weight=.2f});
+                var begin=g.AddLoop(Vector2.right*200,out var end); begin.inputs[0]=a.id;
+                var clip=w.CaptureNodes(new[]{0,2}); a.prefabSet.entries[0].weight=1;
+                w.PasteNodes(clip,Vector2.one); var copied=g.nodes[3]; Assert.AreEqual(Vector2.one,copied.position);
+                Assert.AreSame(go,copied.prefabSet.entries[0].prefab); Assert.AreEqual(.2f,copied.prefabSet.entries[0].weight);
+                Assert.AreEqual(copied.id,g.nodes[4].inputs[0]); Assert.AreEqual(g.nodes[4].id,g.nodes[5].beginId);
+                Assert.AreNotEqual(begin.id,g.nodes[4].id); w.PasteNodes(clip,Vector2.zero); Assert.AreNotEqual(copied.id,g.nodes[6].id);
+            } finally { Object.DestroyImmediate(w); Object.DestroyImmediate(go); Object.DestroyImmediate(g); }
+        }
+
         [Test]
         public void CursorZoomAndFrameUseGraphCoordinates()
         {
@@ -95,6 +128,14 @@ namespace PdgWorld.Tests
                 Assert.AreEqual(a,Pos(0)); Assert.AreEqual(b,Pos(1),"single undo restores both");
                 Gesture(origin,origin); Assert.AreEqual(0,w.SelectionCount,"blank click clears");
                 Key(KeyCode.A,ctrl:true); Assert.AreEqual(3,w.SelectionCount,"select all");
+                Key(KeyCode.C,ctrl:true);
+                var target = w.CanvasCenter + Vector2.right*20;
+                Pointer(EventType.MouseMove,target); Key(KeyCode.V,ctrl:true);
+                Assert.AreEqual(6,Count()); Assert.AreEqual(3,w.SelectionCount);
+                Assert.Less((Pos(3)-target).magnitude,.02f); Assert.Less((Pos(4)-Pos(3)-(b-a)).magnitude,.02f);
+                if(geometry) Assert.AreEqual(4,geo.nodes[5].inputs[0]); else Assert.AreEqual(world.nodes[4].id,world.nodes[5].input);
+                Key(KeyCode.Delete); Assert.AreEqual(3,Count(),"Del removes pasted selection only");
+                Key(KeyCode.A,ctrl:true);
                 Gesture(c-title,c+title,ctrl:true); Assert.AreEqual(2,w.SelectionCount,"toggle marquee");
                 Undo.IncrementCurrentGroup(); Key(KeyCode.Delete); Assert.AreEqual(1,Count());
                 if (geometry) { Assert.AreEqual(0,geo.meshOutput); Assert.AreEqual(-1,geo.nodes[0].inputs[0]); }

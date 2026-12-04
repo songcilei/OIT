@@ -23,6 +23,119 @@ namespace PdgWorld.Tests
         }
         WorldBoardMask Mask(SopNode n)=>new SopCook(graph).Run(n.id).mask;
 
+        [TestCase(false)] [TestCase(true)]
+        public void ScatterBlackboardSamplesMapInteriorInnerEdgeAndOnlyNewOuterRings(bool baked)
+        {
+            var paint=N(SopOp.SetLayerBlackboard);var board=N(SopOp.GlobalBlackboard,paint);var read=N(SopOp.GetBlackboard);var scatter=N(SopOp.ScatterBlackboard,read);
+            Assert.AreEqual(3,scatter.Ports);Assert.True(scatter.Accepts(0,Kind.WorldMask));Assert.False(scatter.Accepts(0,Kind.Geometry));Assert.AreEqual(Kind.Points,scatter.Output);
+            Assert.True(SopWireChoice.For(read,-1).Any(c=>c.op==scatter.op));
+            board.board.cellSize=.5f;board.board.mapTileCells=2;board.board.originXZ=new Vector2(-8,11);
+            paint.paint.SetRect(-2,-2,4,4,false); // 3 x 3 visible tiles; each is 1 x 1 world unit.
+            var origin=board.board.originXZ;
+            if(baked){BoardBake.Bake(graph,board);paint.paint.marks.Clear();board.board.originXZ+=Vector2.one*60;board.board.mapTileCells=5;}
+            var go=new GameObject("offset host");try {
+                var h=go.AddComponent<SceneSopHost>();h.graph=graph;go.transform.SetPositionAndRotation(new Vector3(7,9,11),Quaternion.Euler(12,45,0));go.transform.localScale=new Vector3(2,3,1);
+                scatter.densityMode=true;scatter.density=40;scatter.seed=52;scatter.outwardCells=2;scatter.relax=1;
+                foreach(BoardScatterMode mode in Enum.GetValues(typeof(BoardScatterMode))) {
+                    scatter.boardScatterMode=mode;var pts=new SopCook(graph,h).Run(scatter.id).points;
+                    int tiles=mode==BoardScatterMode.Interior?9:mode==BoardScatterMode.InnerEdge?8:28;
+                    Assert.AreEqual(tiles*40,pts.Count);var covered=new System.Collections.Generic.HashSet<Vector2Int>();
+                    foreach(var pt in pts){var w=go.transform.TransformPoint(pt.v.p);Assert.That(Mathf.Abs(w.y),Is.LessThan(.0001f));
+                        int x=Mathf.FloorToInt(w.x-origin.x),z=Mathf.FloorToInt(w.z-origin.y);covered.Add(new Vector2Int(x,z));
+                        int d=Math.Max(0,Math.Abs(x)-1)+Math.Max(0,Math.Abs(z)-1);
+                        if(mode==BoardScatterMode.OuterBand)Assert.That(d,Is.InRange(1,2));else {Assert.AreEqual(0,d);if(mode==BoardScatterMode.InnerEdge)Assert.False(x==0 && z==0);}}
+                    Assert.AreEqual(tiles,covered.Count);CollectionAssert.AreEqual(pts,new SopCook(graph,h).Run(scatter.id).points);
+                }
+                scatter.outwardCells=0;Assert.IsEmpty(new SopCook(graph,h).Run(scatter.id).points);
+                scatter.densityMode=false;scatter.count=13;scatter.boardScatterMode=BoardScatterMode.Interior;
+                var box=N(SopOp.Primitive);box.shape=Shape.Box;var copy=N(SopOp.CopyToPoints,scatter,box);N(SopOp.SceneOutput,copy);
+                h.Generate();Assert.AreEqual(13,h.last.results[copy.id].pieces.Count);Assert.IsTrue(h.Generated);h.Clear();Assert.IsFalse(h.Generated);
+            }finally{Object.DestroyImmediate(go);}
+        }
+        [TestCase(BoardScatterMode.Interior)] [TestCase(BoardScatterMode.InnerEdge)] [TestCase(BoardScatterMode.OuterBand)]
+        public void ScatterBoardPortsSeparateTopologyFromWorldExclusion(BoardScatterMode mode)
+        {
+            var paint=N(SopOp.SetLayerBlackboard);var board=N(SopOp.GlobalBlackboard,paint);board.board.mapTileCells=1;
+            paint.paint.SetRect(-2,-2,3,3,false);var use=N(SopOp.GetBlackboard);
+            // Independent baked board, a different origin and cell size. Block world X >= 0 across the test patch.
+            var street=N(SopOp.SetLayerBlackboard);var streets=N(SopOp.GlobalBlackboard,street);streets.board.originXZ=new Vector2(-.5f,-.5f);streets.board.cellSize=.5f;
+            street.paint.SetRect(1,-15,16,16,false);BoardBake.Bake(graph,streets);street.paint.marks.Clear();
+            var block=N(SopOp.GetBlackboard);block.read.boardId=streets.id;block.read.layerId=streets.board.layers[0].id;
+            var scatter=N(SopOp.ScatterBlackboard,use);scatter.inputs=new[]{use.id}; // legacy serialized graph
+            scatter.boardScatterMode=mode;scatter.count=120;scatter.seed=423;scatter.relax=2;
+            var go=new GameObject("offset");var w=ScriptableObject.CreateInstance<SceneSopWindow>();try {
+                var host=go.AddComponent<SceneSopHost>();host.graph=graph;go.transform.position=new Vector3(18,12,21);
+                var original=new SopCook(graph,host).Run(scatter.id).points;
+                w.Bind(graph,host);var cards=new System.Collections.Generic.List<CanvasNode>();w.Describe(cards);int dst=graph.nodes.IndexOf(scatter),src=graph.nodes.IndexOf(block);
+                CollectionAssert.AreEqual(new[]{"Use Layer","World Mask (optional)","GrayTex (density, optional)"},cards[dst].inputs);Assert.False(scatter.OptionalInput(0));Assert.True(scatter.OptionalInput(1));
+                Assert.True(w.Accepts(dst,1,src));Assert.False(scatter.Accepts(1,Kind.Geometry));
+                w.SetInput(dst,1,src);Assert.AreEqual(use.id,scatter.inputs[0]);var kept=new SopCook(graph,host).Run(scatter.id).points;Assert.AreEqual(120,kept.Count);
+                foreach(var pt in kept){var world=go.transform.TransformPoint(pt.v.p);Assert.Less(world.x,0);var c=board.board.Cell(world);
+                    int depth=Math.Max(Math.Abs(c.x),Math.Abs(c.y));if(mode==BoardScatterMode.InnerEdge)Assert.AreEqual(2,depth,"mask must not introduce inner edges");
+                    else if(mode==BoardScatterMode.Interior)Assert.LessOrEqual(depth,2);else Assert.AreEqual(3,depth);}
+                w.SetInput(dst,1,-1);CollectionAssert.AreEqual(original,new SopCook(graph,host).Run(scatter.id).points);
+                scatter.densityMode=true;scatter.relax=0;scatter.density=10;var trials=new SopCook(graph,host).Run(scatter.id).points;
+                w.SetInput(dst,1,src);var expected=trials.Where(p=>go.transform.TransformPoint(p.v.p).x<0).ToArray();Assert.That(expected.Length,Is.InRange(1,trials.Count-1));
+                CollectionAssert.AreEqual(expected,new SopCook(graph,host).Run(scatter.id).points);
+                scatter.boardScatterMode=BoardScatterMode.Interior;scatter.densityMode=false;w.SetInput(dst,1,graph.nodes.IndexOf(use));
+                Assert.IsEmpty(new SopCook(graph,host).Run(scatter.id).points,"fully masked input");
+            }finally {Object.DestroyImmediate(w);Object.DestroyImmediate(go);}
+        }
+        [Test] public void ScatterBlackboardPartialTilesTextureAndDictionaryOnlyUseMatchingCells()
+        {
+            var image=N(SopOp.TextureBlackboard);var paint=N(SopOp.SetLayerBlackboard);var board=N(SopOp.GlobalBlackboard,image);board.board.mapTileCells=4;
+            var extra=new BoardLayer{type=BoardLayerType.Dictionary};board.board.layers.Add(extra);board.inputs=new[]{image.id,paint.id};
+            var tex=new Texture2D(2,1,TextureFormat.RGBA32,false);try {
+                tex.SetPixels(new[]{Color.white,Color.black});tex.Apply();image.image.texture=tex;image.image.firstCell=new Vector2Int(-2,0);image.image.cellCount=new Vector2Int(4,1);
+                paint.paint.brushEntries.Add(new BoardEntry{key="kind",value=new BoardValue{type=BoardValueType.Text,text="road"}});paint.paint.Set(Vector2Int.left,false);
+                var read=N(SopOp.GetBlackboard);read.read.match=BoardMatch.All;read.read.additionalLayers.Add(new BoardLayerRule{layerId=extra.id,key="kind",query=BoardQuery.TextEquals,text="road"});
+                var scat=N(SopOp.ScatterBlackboard,read);scat.count=60;scat.boardScatterMode=BoardScatterMode.InnerEdge;
+                foreach(bool baked in new[]{false,true}){if(baked)BoardBake.Bake(graph,board);
+                    var pts=new SopCook(graph).Run(scat.id).points;Assert.AreEqual(60,pts.Count);Assert.True(pts.All(p=>board.board.Cell(p.v.p)==Vector2Int.left));}
+                read.read.additionalLayers[0].text="missing";Assert.IsEmpty(new SopCook(graph).Run(scat.id).points);
+                read.read.invert=true;StringAssert.Contains("finite mask",Assert.Throws<InvalidOperationException>(()=>new SopCook(graph).Run(scat.id)).Message);
+            }finally{Object.DestroyImmediate(tex);}
+        }
+        [TestCase(ReplicateShape.Grid, false)]
+        [TestCase(ReplicateShape.Circle, true)]
+        public void PointReplicateMaskUsesFinalWorldCellsAndKeepsCandidateIds(ReplicateShape shape,bool baked)
+        {
+            var go = new GameObject("offset host");
+            try {
+                var host=go.AddComponent<SceneSopHost>();host.graph=graph;host.generateOnEnable=false;
+                go.transform.SetPositionAndRotation(new Vector3(-23,17,34),Quaternion.Euler(0,90,0));go.transform.localScale=new Vector3(2,1,3);
+                var center=N(SopOp.ExtractCentroid,N(SopOp.Primitive));var rep=N(SopOp.PointReplicate,center);
+                rep.distribution=shape;rep.count=81;rep.retainParents=true;rep.scale=new Vector3(8,1,8);rep.seed=73;
+                var paint=N(SopOp.SetLayerBlackboard);var board=N(SopOp.GlobalBlackboard,paint);board.board.cellSize=.25f;board.board.originXZ=new Vector2(-10.11f,8.07f); // Keep samples off cell boundaries.
+                var get=N(SopOp.GetBlackboard);var all=new SopCook(graph,host).Run(rep.id).points;Assert.AreEqual(82,all.Count);
+                foreach(var pt in all.Where(p=>p.v.p.x>1))paint.paint.Set(board.board.Cell(go.transform.TransformPoint(pt.v.p)),false);
+                if(baked){board.board.updateMode=BoardUpdateMode.ManualBake;BoardBake.Bake(graph,board,host);paint.paint.marks.Clear();}
+                rep.inputs[1]=get.id;
+                foreach(bool invert in new[]{false,true}) {
+                    get.read.invert=invert;var cook=new SopCook(graph,host);var mask=cook.Run(get.id).mask;
+                    var expected=all.Where(p=>mask.Contains(go.transform.TransformPoint(p.v.p))).ToArray();Assert.That(expected.Length,Is.InRange(1,all.Count-1));
+                    Assert.AreEqual(invert,expected.Any(p=>p.id==all[0].id),"retained parent obeys the mask; its children are tested independently");
+                    CollectionAssert.AreEqual(expected,cook.Run(rep.id).points);
+                }
+                get.read.invert=false;get.ignored=true;Assert.IsEmpty(new SopCook(graph,host).Run(rep.id).points);
+                rep.inputs[1]=null;CollectionAssert.AreEqual(all,new SopCook(graph,host).Run(rep.id).points);
+            }finally{Object.DestroyImmediate(go);}
+        }
+
+        [Test] public void LegacyOnePortPointReplicateCanWireAndUnwireOptionalMask()
+        {
+            var center=N(SopOp.ExtractCentroid,N(SopOp.Primitive));var rep=N(SopOp.PointReplicate,center);rep.inputs=new[]{center.id};
+            var paint=N(SopOp.SetLayerBlackboard);N(SopOp.GlobalBlackboard,paint);var get=N(SopOp.GetBlackboard);
+            var w=ScriptableObject.CreateInstance<SceneSopWindow>();try {
+                w.Bind(graph);int dst=graph.nodes.IndexOf(rep),src=graph.nodes.IndexOf(get);var before=new SopCook(graph).Run(rep.id).points;
+                var cards=new System.Collections.Generic.List<CanvasNode>();w.Describe(cards);Assert.AreEqual("World mask (optional)",cards[dst].inputs[1]);
+                Assert.True(rep.OptionalInput(1));Assert.True(w.Accepts(dst,1,src));Assert.False(w.Accepts(dst,0,src));Assert.False(w.Accepts(dst,1,graph.nodes.IndexOf(center)));
+                Assert.True(SopWireChoice.For(get,-1).Any(c=>c.op==SopOp.PointReplicate && c.input==1));
+                w.SetInput(dst,1,src);Assert.AreEqual(center.id,rep.inputs[0]);Assert.IsEmpty(new SopCook(graph).Run(rep.id).points);
+                w.SetInput(dst,1,-1);CollectionAssert.AreEqual(before,new SopCook(graph).Run(rep.id).points);
+            }finally{Object.DestroyImmediate(w);}
+        }
+
         [Test] public void DebugSeparatesInputExtentsFromReferenceGridAndLimitsLineDensity()
         {
             var img=N(SopOp.TextureBlackboard);var paint=N(SopOp.SetLayerBlackboard);var board=N(SopOp.GlobalBlackboard);
@@ -68,7 +181,7 @@ namespace PdgWorld.Tests
 
         [Test] public void CreateMenuGroupsOnlyBlackboardNodesAndRetainsCreateActions()
         {
-            var ops=new[]{SopOp.GlobalBlackboard,SopOp.TextureBlackboard,SopOp.SetLayerBlackboard,SopOp.SetLayerFromMeshBlackBoard,SopOp.GetBlackboard,SopOp.FilterPointsByBlackboard};
+            var ops=new[]{SopOp.GlobalBlackboard,SopOp.TextureBlackboard,SopOp.SetLayerBlackboard,SopOp.SetLayerFromMeshBlackBoard,SopOp.GetBlackboard,SopOp.FilterPointsByBlackboard,SopOp.ScatterBlackboard,SopOp.SetLayerFromGeometryBlackboard};
             var w=ScriptableObject.CreateInstance<SceneSopWindow>();
             try {
                 w.Bind(graph);
@@ -190,9 +303,9 @@ namespace PdgWorld.Tests
             var board=N(SopOp.GlobalBlackboard);var get=N(SopOp.GetBlackboard);var source=N(SopOp.TextureBlackboard);
             var w=ScriptableObject.CreateInstance<SceneSopWindow>();
             try {
-                w.Bind(graph);var cards=new System.Collections.Generic.List<CanvasNode>();w.Describe(cards);Assert.AreEqual(2,cards[1].inputs.Length);
+                w.Bind(graph);var cards=new System.Collections.Generic.List<CanvasNode>();w.Describe(cards);Assert.AreEqual(3,cards[1].inputs.Length);
                 Assert.False(w.Accepts(1,1,4));Assert.True(w.Accepts(1,1,3));Assert.True(w.Accepts(2,0,4));Assert.False(w.Accepts(2,0,3));
-                w.SetInput(1,1,3);CollectionAssert.AreEqual(new[]{plane.id,get.id},scatter.inputs);
+                w.SetInput(1,1,3);CollectionAssert.AreEqual(new[]{plane.id,get.id,null},scatter.inputs);
                 Assert.IsEmpty(new SopCook(graph).Run(scatter.id).points);get.read.invert=true;Assert.AreEqual(scatter.count,new SopCook(graph).Run(scatter.id).points.Count);
                 w.SetInput(1,1,-1);Assert.AreEqual(scatter.count,new SopCook(graph).Run(scatter.id).points.Count);
             } finally {Object.DestroyImmediate(w);}

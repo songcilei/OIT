@@ -118,7 +118,7 @@ namespace PdgWorld.Sop
             if(!grid.Lattice.Valid) throw new ArgumentException("Invalid blackboard origin or cell size");
             return grid;
         }
-        static FrozenBoardLayer Capture(SceneSopGraph graph,SopNode owner,int i,SceneSopHost host,int step)
+        static FrozenBoardLayer Capture(SceneSopGraph graph,SopNode owner,int i,SceneSopHost host,int step,ref SopCook cook)
         {
             var grid=owner.board;var def=grid.layers[i];var f=new FrozenBoardLayer();SopNode src=null;
             try
@@ -133,6 +133,10 @@ namespace PdgWorld.Sop
                         // Same texture/readability/channel validation as Live mode.
                         new WorldBoardLayer(grid,def.type,src);
                         f.image=FrozenBoardImage.Capture(src.image,def.type);
+                    }
+                    else if(src?.op==SopOp.SetLayerFromGeometryBlackboard) {
+                        if(cook==null)cook=new SopCook(graph,host);
+                        f.footprint=BoardMeshFootprint.CaptureGeometry(grid,def.type,src,cook.Run(src.id).layerGeometry,host,step);
                     }
                     else if(src?.op==SopOp.SetLayerFromMeshBlackBoard) f.footprint=BoardMeshFootprint.Capture(grid,def.type,src,host,step);
                     else if(src?.op==SopOp.SetLayerBlackboard)
@@ -152,12 +156,12 @@ namespace PdgWorld.Sop
         public static void Bake(SceneSopGraph graph,SopNode owner,SceneSopHost host=null)
         {
             var grid=Validate(graph,owner);var next=new BoardBake{origin=grid.originXZ,size=grid.cellSize,mapStep=grid.MapStep(graph,owner,host)};
-            var ids=new HashSet<string>();
+            SopCook cook=null;var ids=new HashSet<string>();
             for(int i=0;i<grid.layers.Count;i++)
             {
                 var def=grid.layers[i];
                 if(string.IsNullOrEmpty(def.id) || !ids.Add(def.id)) throw new ArgumentException("Missing or duplicate layer ID");
-                next.layers.Add(Capture(graph,owner,i,host,next.mapStep));next.definitions.Add(Definition(def));
+                next.layers.Add(Capture(graph,owner,i,host,next.mapStep,ref cook));next.definitions.Add(Definition(def));
             }
             Publish(grid,next);
         }
@@ -168,7 +172,7 @@ namespace PdgWorld.Sop
             int i=grid.layers.FindIndex(l=>l.id==layerId);
             if(string.IsNullOrEmpty(layerId) || i<0 || grid.layers.FindIndex(i+1,l=>l.id==layerId)>=0) throw new ArgumentException("Unknown or duplicate layer ID");
             // Capture before publishing. Unrelated layers are never evaluated or deep-copied.
-            int step=grid.MapStep(graph,owner,host);var frozen=Capture(graph,owner,i,host,step);var def=Definition(grid.layers[i]);
+            SopCook cook=null;int step=grid.MapStep(graph,owner,host);var frozen=Capture(graph,owner,i,host,step,ref cook);var def=Definition(grid.layers[i]);
             var next=new BoardBake{origin=grid.originXZ,size=grid.cellSize,mapStep=step};
             if(prior!=null)
             {

@@ -1,8 +1,18 @@
-# Unity PDG World · v0.15.6
+# Unity PDG World · v0.16.0
 
 Unity 2022.3.62f3 / URP 14，桌面优先。可以把高度场、曲线、点集和导入的 Mesh 接入同一张几何图，后台生成带版本的分页数据，由 Unity 主线程分别提交地形、附加网格和 BRG 实例。Player 可以不携带图引用，只读发布包。
 
+**Scene SOP 手动分组：** 框选至少两个节点，点击 `Generate / Update` 左边的 `Create Group`。拖动绿色标题栏可整体移动；选中组内节点后可在右侧改名或 `Ungroup`。仅整理画布，不新增循环或修改接线。
+
+**Voronoi 密度图：** 第一个 Scatter 的 Points → `Voronoi` → 第二个 `ScatterSurface` 或 `ScatterBlackboard` 的 **In2 GrayTex**。不能把结果接回种子节点本身。世界 XZ，Cell Value 按最近种子分区赋灰，Nearest Distance 按最近点距离 / Gray Distance 从黑到白，可 Invert。默认范围是种子包围框加 Gray Padding，也可指定世界原点与尺寸。Preview selected node 在世界 Y=0 显示图像。黑色和图外不出点，白色保持原密度；固定 Count 会有限补采，Density 按灰度减量。
+
+**从黑板直接散点：** `Create SOP / Blackboard / ScatterBlackboard`，将用于散布的 `GetBlackboard` 接入 **In0 `Use Layer`**。可选的 **In1 `World Mask`** 接另一个 `GetBlackboard`：命中的世界位置不出点，遮罩不参与基础层边缘的计算。固定数量在剩余区域有限补采，密度模式不补点；旧图的 In0 接线不变。`Interior` 在命中区域散布，`Inner Edge` 只取有空邻居的内侧地图格，`Outer Band` 在向外 1 到 N 格的新增区域散布（不含原层）。按世界 XZ 四邻接计算，孔洞也算边界；支持固定数量、按世界面积密度、Seed 和 Relax。只接受有限区域（无界反选需与有限正向层求交）。单次最多输出 10 万点；源格扫描与外扩分别有 200 万格保护，不会静默截断。对齐的 Mesh 层直接按地图格扫描。
+
+**画布快捷键：** 在 Scene SOP、World 或 Geometry 画布选中或框选节点，按 `Ctrl+C`，将鼠标移到目标位置后直接按 `Ctrl+V`。副本保留参数、相对布局和选区内部连线，自动成为当前选区；`Del` 删除选区，`Ctrl+Z` 撤销。
+
 **只看一个节点：** 在 Scene SOP Graph 选中节点，点击 `Preview selected node`（Scene 视图需开启 Gizmos）。`ScatterSurface` 等点输出可在按钮上方用 `Preview point size` 调整球的屏幕大小，不改散点、实例或 Game 视图。点击工具栏 `Exit Preview` 恢复场景。
+
+**用节点几何写黑板：** `Geometry → SetLayerFromGeometryBlackboard → GlobalBlackboard 的 Layer 输入`。从世界正上方将三角面投影到该板 XZ 地图格，不需创建场景对象。Bool 写 true，Dictionary 写指定键的布尔值。Manual Bake 模式点击 `Bake Layer` 或整板 `Bake` 后才生效。
 
 **用场景 Mesh 限制散布区域：** 在 Scene SOP Graph 右键 → `Create SOP / Blackboard / SetLayerFromMeshBlackBoard`，把 Hierarchy 父物体拖到 `Hierarchy Parent`。其输出接 `GlobalBlackboard` 的目标 Layer；在该板上指定世界 XZ 原点、Cell Size，点击 `Bake Layer`。用 `GetBlackboard` 选这层，接 `ScatterSurface` 的遮罩输入（或 `FilterPointsByBlackboard`）。默认包含未激活后代，不需要 Collider。按三角形/四边形在 XZ 的非零面积投影写入黑板可见的**整块地图格**，不按包围盒填充；仅贴边或纯竖直的面不占格。小于一个地图格的孔或窄缝可能随该格一起被覆盖。`Map Tile Cells` 指定每个地图格一边含多少底层格（1 = 精细底层格；0 = 自动，沿用已发布的地图格距）。改变格距请用 Bake All Layers；升级旧图而不改格距，只需重烘 Mesh 层。Bool 层命中为 true；Dictionary 命中写指定键（默认 `occupied`）= true。Manual Bake 后移动/删除原物体不改变已烘焙数据；Live 在下次生成读取当前姿态。同一 Graph 的 Bake 快照共享，Hierarchy 绑定按 Host 区分。
 
@@ -16,7 +26,7 @@ Unity 2022.3.62f3 / URP 14，桌面优先。可以把高度场、曲线、点集
 
 **循环计数接线与调试：** Begin 的金色 `Iteration / Count / Value` 三个整数输出可以一对多拖到各节点的 `Int:` 参数输入。`Iteration` 从 0 开始，`Count` 是总轮数，`Value` 是整数 class（Piece 模式为序号）。如 `Iteration → Transform / Int: Translate`（平移 = 基础平移 + Binding Multiplier × 输出值），`Count → ScatterSurface / Int: Count`，`Value → GetAssets / Int: Seed`；整数接线不会覆盖图里保存的参数。Begin/End 配对即显示区域，连接到 End 的循环分支自动纳入；拖动蓝色组标题可以一起移动。可引用活动外层 Begin 的计数器，不能引用兄弟循环或已经退出的循环。End 上打开 `Debug Mode`，设置 `Debug Iteration` 并生成，将只向下游发布该轮；越界会报错，不悄悄选其他轮。`Preview This Iteration` 仍只是预览，不改发布结果。
 
-**GetAssets 加权 Prefab：** 右键 `Create SOP → GetAssets` 后用 `Add Prefab / Weight` 逐项填写；也可将 Project 中的文件夹或多选的 Prefab 拖到空白画布，一次创建一个节点。文件夹递归收集 `.prefab`，按路径排序并去重；列表是拖入时的快照。每项初始权重为 1，0 不参与；例如 3:1 的概率为 75%:25%。每次求值仅选一个 Prefab，列表、权重和 `Seed` 不变则结果可复现。把其 `Geometry` 输出接到 `CopyToPoints` 的原型输入，所有目标点都复制同一种几何；若要逐点随机，使用 `Merge (Prototypes)` + `CopyToPoints (Weighted)`。单拖一个 Prefab/FBX/Mesh 保持 `GetAsset`，拖场景对象保持 `GetGeo`。
+**GetAssets 加权 Prefab：** 右键 `Create SOP → GetAssets` 后用 `Add Prefab / Weight` 逐项填写；也可将 Project 中的文件夹或多选的 Prefab 拖到空白画布，一次创建一个节点。文件夹递归收集 `.prefab`，按路径排序并去重；列表是拖入时的快照。每项初始权重为 1，0 不参与；例如 3:1 的概率为 75%:25%。默认输出整个带权原型池：直接连接 `CopyToPoints` 的 In1，每个目标点独立使用这些相对权重，无需 Merge 或重复设置权重。固定输入和 Seed 可复现，单次结果不保证各项数量相同。`Pick Once Per Cook` 可恢复旧版整批共用一个原型的行为；`Override Pool Choice` 可在复制端改用 First/Cycle/Weighted。单拖一个 Prefab/FBX/Mesh 保持 `GetAsset`，拖场景对象保持 `GetGeo`。编辑器中读取这些模型不需要开启 FBX 的 Read/Write。若要在独立 Player 运行时重新生成，则需要开启对应源模型的 Read/Write。
 
 **自动生成：** 在 Scene SOP Graph 顶部勾选 `autoUpdate`（默认关闭），节点参数、连线或节点结构变更后会自动执行 Generate / Update；连续编辑会合并，清除后直到下一次编辑才会再生成。
 
@@ -40,7 +50,7 @@ Unity 2022.3.62f3 / URP 14，桌面优先。可以把高度场、曲线、点集
 2. 图片来源：把 `TextureBlackboard` 接到层输入。选可读的 `Texture2D`；数据图建议关闭 sRGB、关闭压缩、开启 Read/Write。`First Cell` 与 `Cell Count` 按格子而非米填写，纹理左下角对应最小 X/Z，每格按中心就近取原始 mip 0 的像素。Bool 使用所选通道 `>= Threshold`；Dictionary 把 RGBA 映射为最多四个自定义数字键（键留空则跳过）。范围外不重复贴图。
 3. 手绘来源：将 `SetLayerBlackboard` 接到层，选中它并打开 **Paint in Scene**（Scene 视图须开启 Gizmos，不必开启节点的 Debug）。笔刷和网格使用接收该层的 `GlobalBlackboard` 的 `Origin XZ` 和 `Cell Size`；未接线不能绘制，接入多块黑板时请先选定绘制目标。在能看到世界 Y=0 平面的 Scene 视图左键点格或拖动，每次点亮黑板当前显示的一整格（面板 `Visible map tile` 显示其覆盖的底层格数），以层色实心显示；Shift 擦除整格，Undo 撤回一笔。Bool 使用 `Brush Bool`；Dictionary 用 `Brush Entries` 设置键名以及 Number / Bool / Text 值。一笔写入的是当前字典的副本。也可直接编辑 `Marks` 的 X/Z 格索引及值。数据保存在图资产中；改原点/粒度会改变这些格子对应的世界范围。
 4. 创建 `GetBlackboard`，选择黑板和第一层，用 `+ Add Layer` 添加同一块黑板的其他层，组合输出一个 `World Mask`。`Match = Any` 取并集，`All` 取交集；每行可独立设置 Dictionary 查询和 `Negate Layer`。例如选 Areas 和 Ways，设为 All，仅对 Ways 勾选 Negate Layer，即为区域内排除道路。Bool 读取 true；Dictionary 支持按键存在、数字比较、布尔为真或文本相等判定。未标记格、超出图片范围或缺少键，均不匹配；`Invert` 对最终结果取反。脚本亦可用 `cook.Run(getNodeId).mask.Layer.ReadBool(world)` 或 `TryRead(world, key, out value)` 读取第一行的原值；`mask.GetLayer(i)` 读取第 i 行的原始 Layer（从 0 开始），`mask.Contains(world)` 获取组合后的布尔值。
-5. **生成前限制范围：** `GetBlackboard → ScatterSurface` 的第二个输入 `World mask (optional)`。固定数量模式会在允许范围内补采，空或极稀疏区域可能少于请求数量（有尝试上限，可在预览摘要查看）；密度模式保留单位面积的采样密度，不把被遮罩区域的点挤到剩余区域。**过滤已有点：** 将候选点、`GetBlackboard` 分别接入 `FilterPointsByBlackboard` 的两个输入；再接 `CopyToPoints`。没有接遮罩的旧 Scatter 行为不变。
+5. **生成前限制范围：** `GetBlackboard → ScatterSurface` 的第二个输入 `World mask (optional)`。固定数量模式会在允许范围内补采，空或极稀疏区域可能少于请求数量（有尝试上限，可在预览摘要查看）；密度模式保留单位面积的采样密度，不把被遮罩区域的点挤到剩余区域。**过滤已有点：** 将候选点、`GetBlackboard` 分别接入 `FilterPointsByBlackboard` 的两个输入；再接 `CopyToPoints`。没有接遮罩的旧 Scatter 行为不变。`GetBlackboard → PointReplicate` 的第二个输入也接受同一 World mask。它按每个子点的最终世界 XZ 筛选，保留的父点同样检查；不会补采或改变剩余点的 ID。
 
 ## 从哪个场景开始？
 

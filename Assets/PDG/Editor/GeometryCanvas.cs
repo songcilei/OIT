@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -81,6 +82,21 @@ namespace PdgWorld.Editor
         internal override void SetNodePosition(int i, Vector2 p)
         {
             var n = graph.nodes[i]; n.placed = true; n.position = p;
+        }
+        internal override NodeClip CaptureNodes(int[] indices)
+        {
+            var a = indices.Select(i=>graph.nodes[i]).ToArray();
+            return new NodeClip(this,new NodeClip.Data { geo=a },indices,indices.Select(i=>graph.nodes[i].placed ? graph.nodes[i].position : DefaultPosition(i)));
+        }
+        internal override object[] PasteNodes(NodeClip clip, Vector2 anchor)
+        {
+            var a=clip.Unpack().geo; var map=new Dictionary<int,int>();
+            for(int i=0;i<a.Length;i++) map.Add(clip.indices[i],graph.nodes.Count+i);
+            inspector.Modify("Paste geometry nodes", () => {
+                for(int i=0;i<a.Length;i++) { var n=a[i]; n.position=(n.placed ? n.position : DefaultPosition(clip.indices[i]))+anchor-clip.origin;
+                    n.placed=true; n.inputs=Array.ConvertAll(n.inputs,j=>map.TryGetValue(j,out var k)?k:-1); graph.nodes.Add(n); }
+            });
+            return a;
         }
         internal override void DeleteNodes(int[] indices) => inspector.DeleteNodes(indices);
         internal override void AddNodeCommands(Vector2 p, Action<string, Action> addCommand)

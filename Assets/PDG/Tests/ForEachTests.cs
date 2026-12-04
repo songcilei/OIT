@@ -91,8 +91,8 @@ namespace PdgWorld.Tests
                 Assert.False(w.AcceptsWire(si,0,bi,-3));Assert.False(w.AcceptsWire(si,scatter.Ports,bi,-1));
                 w.ConnectWire(si,scatter.Ports,bi,-4); // Count drives quantity; iteration and value drive independent consumers.
                 w.ConnectWire(si,scatter.Ports+1,bi,-5);w.ConnectWire(ti,tx.Ports,bi,-3);
-                var cards=new List<CanvasNode>();w.Describe(cards);var regions=new List<int[]>();w.Regions(cards,regions);
-                CollectionAssert.AreEquivalent(new[]{bi,si,ti,g.nodes.IndexOf(copy),g.nodes.IndexOf(e)},regions.Single());
+                var cards=new List<CanvasNode>();w.Describe(cards);var regions=new List<CanvasRegion>();w.Regions(cards,regions);
+                CollectionAssert.AreEquivalent(new[]{bi,si,ti,g.nodes.IndexOf(copy),g.nodes.IndexOf(e)},regions.Single().members);
                 var cook=new SopCook(g);Assert.AreEqual(36,cook.Run().pieces.Count); Assert.AreEqual(10,scatter.count); Assert.AreEqual(0,scatter.seed);
                 w.ConnectWire(si,scatter.Ports,bi,-3);Assert.AreEqual(15,new SopCook(g).Run().pieces.Count);
                 Assert.AreEqual(2,scatter.counterWires.Length);w.SetInput(si,scatter.Ports,-1);Assert.AreEqual(60,new SopCook(g).Run().pieces.Count);
@@ -153,6 +153,36 @@ namespace PdgWorld.Tests
                 Assert.That((b.position-before-delta).magnitude,Is.LessThan(.05f));Assert.That((e.position-tail-delta).magnitude,Is.LessThan(.05f));
                 Assert.AreEqual(3,w.SelectionCount);Assert.AreEqual(elsewhere,N(SopOp.SceneOutput).position);
             }finally{w.Close();}
+        }
+        [UnityEngine.TestTools.UnityTest] public System.Collections.IEnumerator ToolbarGroupDragsPersistsCopiesAndUndoes()
+        {
+            if(SystemInfo.graphicsDeviceType==UnityEngine.Rendering.GraphicsDeviceType.Null)Assert.Ignore("Needs GUI");
+            var graph=ScriptableObject.CreateInstance<SceneSopGraph>();var w=ScriptableObject.CreateInstance<SceneSopWindow>();
+            string path=AssetDatabase.GenerateUniqueAssetPath("Assets/PDG-group-layout-test.asset");
+            try {
+                var a=graph.Add(SopOp.Primitive,"box",new Vector2(40,60));
+                var b=graph.Add(SopOp.Transform,"transform",new Vector2(260,60),a);
+                var outPos=new Vector2(400,225);var output=graph.Add(SopOp.SceneOutput,"out",outPos,b);
+                w.Bind(graph);w.position=new Rect(80,80,1200,700);w.ShowUtility();w.Focus();w.Repaint();
+                double until=EditorApplication.timeSinceStartup+5;while(w.CreateGroupButton.width<1 && EditorApplication.timeSinceStartup<until)yield return null;
+                void Mouse(EventType type,Vector2 window)=>w.SendEvent(new Event{type=type,button=0,mousePosition=window});
+                void Drag(Vector2 start,Vector2 end){Mouse(EventType.MouseDown,w.WindowPoint(start));Mouse(EventType.MouseDrag,w.WindowPoint(end));Mouse(EventType.MouseUp,w.WindowPoint(end));}
+                Drag(a.position-Vector2.one*7,b.position+new Vector2(150,60));Assert.AreEqual(2,w.SelectionCount);
+                var button=w.CreateGroupButton.center;Undo.IncrementCurrentGroup();Mouse(EventType.MouseDown,button);Mouse(EventType.MouseUp,button);
+                CollectionAssert.AreEqual(new[]{a.id,b.id},graph.groups.Single().members);
+                Assert.AreEqual(b.id,output.inputs[0]);Assert.AreEqual(output.id,graph.output);
+                Undo.FlushUndoRecordObjects();Undo.PerformUndo();Assert.IsEmpty(graph.groups);Undo.PerformRedo();Assert.AreEqual(1,graph.groups.Count);
+                var start=graph.nodes[0].position;var delta=new Vector2(29,16);var header=start+new Vector2(15,-46);
+                Undo.IncrementCurrentGroup();Drag(header,header+delta);Assert.That((graph.nodes[0].position-start-delta).magnitude,Is.LessThan(.05f));
+                Assert.That((graph.nodes[1].position-new Vector2(260,60)-delta).magnitude,Is.LessThan(.05f));Assert.AreEqual(outPos,graph.nodes[2].position);
+                var clip=w.CaptureNodes(new[]{0,1});w.PasteNodes(clip,Vector2.one);Assert.AreEqual(2,graph.groups.Count);
+                CollectionAssert.AreEqual(new[]{graph.nodes[3].id,graph.nodes[4].id},graph.groups[1].members);
+                w.DeleteNodes(new[]{3,4});Assert.AreEqual(1,graph.groups.Count);
+                AssetDatabase.CreateAsset(Object.Instantiate(graph),path);AssetDatabase.SaveAssets();
+                AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceUpdate);
+                var loaded=AssetDatabase.LoadAssetAtPath<SceneSopGraph>(path);CollectionAssert.AreEqual(graph.groups[0].members,loaded.groups.Single().members);
+                Assert.AreEqual(1,new SopCook(loaded).Run().pieces.Count);
+            } finally { w.Close();AssetDatabase.DeleteAsset(path);Object.DestroyImmediate(graph); }
         }
         [Test] public void ShippedSceneGeneratesPreviewsOneUpdatesAllAndClears()
         {

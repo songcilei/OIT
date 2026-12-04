@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -119,7 +120,10 @@ namespace PdgWorld.Sop
             pieces.Add(new Piece { name = name, parts = new[] { p } });
         }
 
+        internal PrototypePool prototypePool;
         internal SopNode layerSource;
+        internal Value layerGeometry; // Upstream SOP geometry, not a raster or a second mesh.
+        public WorldGrayTex grayTex;
         public WorldBoardMask mask;
         public string notice;
         public string Summary => (notice == null ? "" : notice + " ¡¤ ") + $"points {points.Count}, curves {curves.Count} ({curves.Sum(x => x.Length)} samples), pieces {pieces.Count}, triangles {pieces.Sum(p => p.parts.Sum(m => m.tri.Length / 3))}";
@@ -238,33 +242,39 @@ namespace PdgWorld.Sop
 
         public static Part[] Read(Mesh m, Material[] mats, Matrix4x4 matrix)
         {
-            if (!m || !m.isReadable)
-                throw new ArgumentException("Missing mesh or Read/Write disabled: " + (m ? m.name : "null"));
-            var p = m.vertices;
-            var c = m.colors;
-            var normals = m.normals;
-            var uv = m.uv;
-            var v = new Sample[p.Length];
-            var normal = matrix.inverse.transpose;
-            for (int i = 0; i < p.Length; i++)
-                v[i] = new Sample(matrix.MultiplyPoint3x4(p[i]), c.Length == p.Length ? c[i] : Color.white)
-                {
-                    n = normals.Length == p.Length ? normal.MultiplyVector(normals[i]).normalized : Vector3.zero,
-                    uv = uv.Length == p.Length ? uv[i] : Vector2.zero
-                };
-            var parts = new List<Part>();
-            for (int s = 0; s < m.subMeshCount; s++)
+            if (!m) throw new ArgumentException("Missing Mesh reference");
+#if UNITY_EDITOR
+            using (var snapshot=UnityEditor.MeshUtility.AcquireReadOnlyMeshData(m))
+#else
+            if (!m.isReadable) throw new ArgumentException($"Mesh '{m.name}' cannot be read in a Player. Enable Read/Write on its source model and rebuild.");
+            using (var snapshot=Mesh.AcquireReadOnlyMeshData(m))
+#endif
             {
-                if (m.GetTopology(s) != MeshTopology.Triangles)
-                    throw new ArgumentException("Triangle topology required: " + m.name);
-                var ix = m.GetTriangles(s);
-                if (matrix.determinant < 0)
-                    for (int i = 0; i < ix.Length; i += 3)
-                        (ix[i], ix[i + 2]) = (ix[i + 2], ix[i]);
-                parts.Add(new Part(v, ix, s < mats.Length ? mats[s] : null));
+                var data=snapshot[0];int count=data.vertexCount;
+                bool hasColor=data.HasVertexAttribute(VertexAttribute.Color),hasNormal=data.HasVertexAttribute(VertexAttribute.Normal),hasUv=data.HasVertexAttribute(VertexAttribute.TexCoord0);
+                var vertices=new Sample[count];var normalMatrix=matrix.inverse.transpose;
+                using(var pos=new NativeArray<Vector3>(count,Allocator.TempJob))
+                using(var colors=new NativeArray<Color>(hasColor?count:0,Allocator.TempJob))
+                using(var normals=new NativeArray<Vector3>(hasNormal?count:0,Allocator.TempJob))
+                using(var uvs=new NativeArray<Vector2>(hasUv?count:0,Allocator.TempJob)){
+                    if(count>0)data.GetVertices(pos);
+                    if(hasColor)data.GetColors(colors);if(hasNormal)data.GetNormals(normals);if(hasUv)data.GetUVs(0,uvs);
+                    for(int i=0;i<count;i++)vertices[i]=new Sample(matrix.MultiplyPoint3x4(pos[i]),hasColor?colors[i]:Color.white){
+                        n=hasNormal?normalMatrix.MultiplyVector(normals[i]).normalized:Vector3.zero,uv=hasUv?uvs[i]:Vector2.zero};
+                }
+                var parts=new Part[data.subMeshCount];bool mirrored=matrix.determinant<0;
+                for(int s=0;s<parts.Length;s++){
+                    var sub=data.GetSubMesh(s);
+                    if(sub.topology!=MeshTopology.Triangles)throw new ArgumentException($"Triangle topology required: {m.name} (submesh {s})");
+                    int[] ix;
+                    using(var indices=new NativeArray<int>(sub.indexCount,Allocator.TempJob)){
+                        data.GetIndices(indices,s,true);ix=indices.ToArray();
+                    }
+                    if(mirrored)for(int i=0;i<ix.Length;i+=3)(ix[i],ix[i+2])=(ix[i+2],ix[i]);
+                    parts[s]=new Part(vertices,ix,s<mats.Length?mats[s]:null);
+                }
+                return parts;
             }
-
-            return parts.ToArray();
         }
     }
 }

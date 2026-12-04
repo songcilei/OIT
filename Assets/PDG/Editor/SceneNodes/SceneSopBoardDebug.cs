@@ -94,7 +94,7 @@ namespace PdgWorld.Editor
                 var src=string.IsNullOrEmpty(id)?null:graph.nodes.Find(n=>n.id==id);
                 if(src!=null && src.ignored)src=null;
                 string status="unconnected";
-                var meshContext=painting && src?.op==SopOp.SetLayerFromMeshBlackBoard && snapshot?.MatchesGrid(grid)==true?snapshot.MeshFootprint(layer.id):null;
+                var meshContext=painting && src?.meshLayer!=null && snapshot?.MatchesGrid(grid)==true?snapshot.MeshFootprint(layer.id):null;
                 if(meshContext!=null) {
                     status=$"mesh · baked {meshContext.CellCount} cells";
                     if(meshContext.CellCount>0){area.Include(meshContext.Min.x,meshContext.Min.y,(long)meshContext.Max.x+1,(long)meshContext.Max.y+1);AddCoverage(meshContext,i);}
@@ -121,7 +121,7 @@ namespace PdgWorld.Editor
                     status=layer.type==BoardLayerType.Bool?$"texture {img.channel} >= {img.threshold:G4}":"texture RGBA → keys";
                     if (!img.texture || !img.texture.isReadable) status+=" (missing/unreadable)";
                 }
-                else if(src?.op==SopOp.SetLayerFromMeshBlackBoard)
+                else if(src?.meshLayer!=null)
                 {
                     status=grid.updateMode==BoardUpdateMode.Live?"mesh · Live (Bake to display coverage)":"mesh · not baked";
                 }

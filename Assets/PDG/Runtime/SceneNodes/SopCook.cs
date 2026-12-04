@@ -20,9 +20,24 @@ namespace PdgWorld.Sop
             byId = graph.nodes.ToDictionary(n => n.id);
         }
 
-        readonly Dictionary<(string,string),WorldBoardLayer> layerCache = new Dictionary<(string,string),WorldBoardLayer>();
+        readonly Dictionary<(string,string,Value),WorldBoardLayer> layerCache = new Dictionary<(string,string,Value),WorldBoardLayer>();
         internal bool TryNode(string id, out SopNode node) => byId.TryGetValue(id, out node);
 
+        // GetBlackboard has an implicit edge only to its selected Live layer sources.
+        // A published snapshot must not acquire live watches or inherit loop variables.
+        internal IEnumerable<SopNode> LiveLayerInputs(SopNode reader)
+        {
+            var read=reader.read;
+            if(reader.op!=SopOp.GetBlackboard || string.IsNullOrEmpty(read?.boardId) || !byId.TryGetValue(read.boardId,out var owner)
+                || owner.ignored || owner.board?.updateMode!=BoardUpdateMode.Live)yield break;
+            SopNode Find(string layer) {
+                int slot=owner.board.layers.FindIndex(l=>l.id==layer);
+                string id=slot>=0 && slot<owner.inputs.Length?owner.inputs[slot]:null;
+                return !string.IsNullOrEmpty(id) && byId.TryGetValue(id,out var node)?node:null;
+            }
+            var first=Find(read.layerId);if(first!=null)yield return first;
+            if(read.additionalLayers!=null)foreach(var rule in read.additionalLayers){var node=Find(rule?.layerId);if(node!=null)yield return node;}
+        }
         internal SopNode BypassSource(SopNode n)
         {
             if(n.op==SopOp.SceneOutput)return null; // Muted sink publishes nothing.
@@ -64,7 +79,7 @@ namespace PdgWorld.Sop
                     var src = i < n.inputs.Length ? n.inputs[i] : null;
                     if (string.IsNullOrEmpty(src))
                     {
-                        if (n.op == SopOp.GlobalBlackboard) { args.Add(null); continue; }
+                        if (n.op == SopOp.GlobalBlackboard || n.HasGrayInput && n.OptionalInput(i)) { args.Add(null); continue; }
                         if (n.OptionalInput(i))
                             continue;
                         throw new ArgumentException("Connect " + n.PortName(i));
@@ -116,6 +131,45 @@ namespace PdgWorld.Sop
             return count - 1;
         }
 
+        Piece ReadSource(SopNode n,UnityEngine.Object obj,bool scene,string name)
+        {
+            if (!obj)
+                throw new ArgumentException(scene ? "Bind a Hierarchy object on this host" : "Assign a Mesh, FBX or Prefab asset");
+            var piece = new Piece
+            {
+                name = name
+            };
+            if (obj is Mesh mesh)
+                piece.parts = Shapes.Read(mesh, Array.Empty<Material>(), Matrix4x4.identity);
+            else if (obj is GameObject go)
+            {
+                bool world = scene && n.liveWorldMesh;
+                var fs = n.includeChildren ? go.GetComponentsInChildren<MeshFilter>(true) : go.GetComponents<MeshFilter>();
+                var parts = new List<Part>();
+                foreach (var f in fs)
+                    if (f.sharedMesh && !(world && LiveGeoWatch.IsSopOutput(f)))
+                    {
+                        var mr = f.GetComponent<MeshRenderer>();
+                        parts.AddRange(Shapes.Read(f.sharedMesh, mr ? mr.sharedMaterials : Array.Empty<Material>(), world ? f.transform.localToWorldMatrix : go.transform.worldToLocalMatrix * f.transform.localToWorldMatrix));
+                    }
+
+                piece.parts = parts.ToArray();
+                if (world)
+                    // Parts contain world vertices. The graph and the renderer use host-local coordinates.
+                    // Keep compensation in frame, not source: CopyToPoints must not discard the baked offset.
+                    piece.frame = host.transform.worldToLocalMatrix;
+                else if (scene)
+                    piece.source = host.transform.worldToLocalMatrix * go.transform.localToWorldMatrix;
+                if (!scene)
+                    piece.frame = Matrix4x4.TRS(Vector3.zero, go.transform.localRotation, go.transform.localScale);
+            }
+            else
+                throw new ArgumentException("Unsupported geometry source");
+            if (piece.parts.Length == 0)
+                throw new ArgumentException("No MeshFilter geometry");
+            return piece;
+        }
+
         Value Evaluate(SopNode n, List<Value> inputs)
         {
             var o = new Value();
@@ -124,6 +178,7 @@ namespace PdgWorld.Sop
             var rand = new Random(n.seed);
             switch (n.op)
             {
+                case SopOp.SetLayerFromGeometryBlackboard: o.layerSource=n; o.layerGeometry=a; break;
                 case SopOp.SetLayerFromMeshBlackBoard:
                 case SopOp.SetLayerBlackboard:
                 case SopOp.TextureBlackboard: o.layerSource=n; break;
@@ -147,20 +202,22 @@ namespace PdgWorld.Sop
                         if(baked){layers[i]=grid.snapshot.Read(rule.layerId);continue;}
                         int slot=grid.layers.FindIndex(l=>l.id==rule.layerId);
                         if (slot<0) throw new ArgumentException("Select an existing blackboard layer");
-                        var key=(owner.id,rule.layerId);
+                        string src=slot<owner.inputs.Length ? owner.inputs[slot] : null;
+                        var value=string.IsNullOrEmpty(src)?null:Run(src);
+                        var key=(owner.id,rule.layerId,value);
                         if (!layerCache.TryGetValue(key,out var layer))
                         {
-                            string src=slot<owner.inputs.Length ? owner.inputs[slot] : null;
-                            var source=string.IsNullOrEmpty(src)?null:Run(src).layerSource;
+                            var source=value?.layerSource;
                             if (source==null && !string.IsNullOrEmpty(src) && !byId[src].ignored) throw new ArgumentException("Invalid layer source");
-                            try {layer=new WorldBoardLayer(grid,grid.layers[slot].type,source,host,source?.meshLayer!=null?grid.MapStep(graph,owner,host):1);}
+                            try {layer=new WorldBoardLayer(grid,grid.layers[slot].type,source,host,source?.meshLayer!=null?grid.MapStep(graph,owner,host):1,value?.layerGeometry);}
                             catch(Exception e){SopFault.At(e,source??owner);throw;}
                             if(host && source!=null)host.issues.Verified(graph,source.id);
                             layerCache.Add(key,layer);
                         }
                         layers[i]=layer;
                     }
-                    o.mask=new WorldBoardMask(layers,rules,read); break;
+                    var published=baked ? grid.snapshot : null;
+                    o.mask=new WorldBoardMask(layers,rules,read,()=>published?.MapStep ?? grid.MapStep(graph,owner,host)); break;
                 }
                 case SopOp.FilterPointsByBlackboard:
                 {
@@ -174,46 +231,25 @@ namespace PdgWorld.Sop
                 {
                     bool scene = n.op == SopOp.GetGeo;
                     var obj = scene ? (host ? host.Binding(n.id) : null) : n.asset;
-                    if (n.op == SopOp.GetAssets)
-                    {
-                        obj = n.prefabSet.Pick(rand);
-                        o.notice = "Selected prefab: " + obj.name;
-                    }
-                    if (!obj)
-                        throw new ArgumentException(scene ? "Bind a Hierarchy object on this host" : "Assign a Mesh, FBX or Prefab asset");
-                    var piece = new Piece
-                    {
-                        name = n.id
-                    };
-                    if (obj is Mesh mesh)
-                        piece.parts = Shapes.Read(mesh, Array.Empty<Material>(), Matrix4x4.identity);
-                    else if (obj is GameObject go)
-                    {
-                        bool world = scene && n.liveWorldMesh;
-                        var fs = n.includeChildren ? go.GetComponentsInChildren<MeshFilter>(true) : go.GetComponents<MeshFilter>();
-                        var parts = new List<Part>();
-                        foreach (var f in fs)
-                            if (f.sharedMesh && !(world && LiveGeoWatch.IsSopOutput(f)))
-                            {
-                                var mr = f.GetComponent<MeshRenderer>();
-                                parts.AddRange(Shapes.Read(f.sharedMesh, mr ? mr.sharedMaterials : Array.Empty<Material>(), world ? f.transform.localToWorldMatrix : go.transform.worldToLocalMatrix * f.transform.localToWorldMatrix));
+                    if(n.op==SopOp.GetAssets && !n.prefabSet.pickOncePerCook){
+                        var weights=new List<double>();double sum=0;
+                        var loaded=new Dictionary<GameObject,Piece>();
+                        for(int i=0;i<n.prefabSet.entries.Count;i++){
+                            var e=n.prefabSet.entries[i];if(e==null || !e.Eligible)continue;
+                            if(!loaded.TryGetValue(e.prefab,out var piece)){
+                                try{piece=ReadSource(n,e.prefab,false,n.id+"/"+i+"/"+e.prefab.name);}
+                                catch(Exception ex){throw new ArgumentException($"Prefab {i+1} ({e.prefab.name}): {ex.Message}",ex);}
+                                loaded.Add(e.prefab,piece);
                             }
-
-                        piece.parts = parts.ToArray();
-                        if (world)
-                            // Parts contain world vertices. The graph and the renderer use host-local coordinates.
-                            // Keep compensation in frame, not source: CopyToPoints must not discard the baked offset.
-                            piece.frame = host.transform.worldToLocalMatrix;
-                        else if (scene)
-                            piece.source = host.transform.worldToLocalMatrix * go.transform.localToWorldMatrix;
-                        if (!scene)
-                            piece.frame = Matrix4x4.TRS(Vector3.zero, go.transform.localRotation, go.transform.localScale);
+                            o.pieces.Add(piece);sum+=e.weight;weights.Add(sum);
+                        }
+                        if(weights.Count==0)throw new ArgumentException("Add a prefab with a positive finite weight");
+                        o.prototypePool=new PrototypePool(weights.ToArray(),n.seed);
+                        o.notice=$"Weighted pool: {weights.Count} prototypes (per point)";
+                    }else{
+                        if(n.op==SopOp.GetAssets){obj=n.prefabSet.Pick(rand);o.notice="Selected prefab: "+obj.name;}
+                        o.pieces.Add(ReadSource(n,obj,scene,n.id));
                     }
-                    else
-                        throw new ArgumentException("Unsupported geometry source");
-                    if (piece.parts.Length == 0)
-                        throw new ArgumentException("No MeshFilter geometry");
-                    o.pieces.Add(piece);
                     break;
                 }
 
@@ -262,13 +298,14 @@ namespace PdgWorld.Sop
                 {
                     if(n.op==SopOp.CopyToPoints && (b==null || b.pieces.Count==0 && byId[n.inputs[1]].ignored))return a; // Scene handles only, no prototype realization.
                     var pool = b.pieces;
+                    var sourcePool=n.overridePoolChoice?null:b.prototypePool;
                     for (int i = 0; i < a.points.Count; i++)
                     {
                         var pt = a.points[i];
-                        var r = new Random(unchecked(n.seed * 397 ^ pt.id * 7919));
+                        var r = new Random(unchecked(n.seed * 397 ^ pt.id * 7919 ^ (sourcePool?.Seed ?? 0)));
                         int k = pt.piece == null ? -1 : pool.FindIndex(x => x.name == pt.piece);
                         if (k < 0)
-                            k = Select(n, i, pool.Count, r);
+                            k = sourcePool!=null?sourcePool.Pick(r):Select(n,i,pool.Count,r);
                         if (n.op == SopOp.AssignPiece)
                         {
                             pt.piece = pool[k].name;
@@ -295,8 +332,13 @@ namespace PdgWorld.Sop
                 case SopOp.ClusterPoints:
                     Cluster(n, a, o, rand);
                     break;
+                case SopOp.Voronoi:
+                    o.grayTex=WorldGrayTex.Voronoi(n,a.points,host?host.transform.localToWorldMatrix:Matrix4x4.identity);
+                    o.notice=$"GrayTex {o.grayTex.Size} × {o.grayTex.Size} · world XZ {o.grayTex.Bounds}";break;
+                case SopOp.ScatterBlackboard:
+                    ScatterBoard(n,a.mask,b?.mask,inputs[2]?.grayTex,o,rand); break;
                 case SopOp.ScatterSurface:
-                    Scatter(n, a, o, rand, b?.mask, host ? host.transform.localToWorldMatrix : Matrix4x4.identity);
+                    Scatter(n, a, o, rand, b?.mask, inputs[2]?.grayTex, host ? host.transform.localToWorldMatrix : Matrix4x4.identity);
                     break;
                 case SopOp.PointAttributes:
                     foreach (var old in a.points)
@@ -345,19 +387,25 @@ namespace PdgWorld.Sop
                     int count = Mathf.Clamp(n.count, 0, 10000);
                     if ((long)count * a.points.Count > 1000000)
                         throw new ArgumentException("Too many derived points");
+                    var mask = b?.mask;
+                    var world = mask != null && host ? host.transform.localToWorldMatrix : Matrix4x4.identity;
+                    bool Pass(Vector3 local) => mask == null || mask.Contains(world.MultiplyPoint3x4(local));
+                    int w = Mathf.CeilToInt(Mathf.Sqrt(count));
+                    int candidateIndex = 0; // IDs follow the unmasked stream, even across rejected points.
                     foreach (var p in a.points)
                     {
-                        if (n.retainParents)
-                            o.points.Add(p);
-                        int w = Mathf.CeilToInt(Mathf.Sqrt(count));
+                        if (n.retainParents) {
+                            if (Pass(p.v.p)) o.points.Add(p);
+                            candidateIndex++;
+                        }
                         for (int j = 0; j < count; j++)
                         {
                             var q = p;
                             float angle = Rand(rand) * Mathf.PI * 2, rad = Mathf.Sqrt(Rand(rand)) * .5f;
                             Vector3 d = n.distribution == ReplicateShape.Circle ? new Vector3(Mathf.Cos(angle) * rad, 0, Mathf.Sin(angle) * rad) : new Vector3(w > 1 ? (j % w) / (float)(w - 1) - .5f : 0, 0, w > 1 ? (j / w) / (float)(w - 1) - .5f : 0);
                             q.v.p += Vector3.Scale(n.scale, d);
-                            q.id = o.points.Count;
-                            o.points.Add(q);
+                            q.id = candidateIndex++;
+                            if (Pass(q.v.p)) o.points.Add(q);
                         }
                     }
 
@@ -552,8 +600,9 @@ namespace PdgWorld.Sop
             public double sum;
         }
 
-        static void Scatter(SopNode n, Value input, Value o, Random r, WorldBoardMask mask, Matrix4x4 world)
+        static void Scatter(SopNode n, Value input, Value o, Random r, WorldBoardMask mask, WorldGrayTex gray, Matrix4x4 world)
         {
+            if(gray!=null && gray.Black){o.notice="GrayTex is black: no scatter points";return;}
             var faces = new List<Face>();
             double sum = 0, area = 0;
             foreach (var p in input.Parts())
@@ -583,7 +632,7 @@ namespace PdgWorld.Sop
             var spaced = new Neighbors(Array.Empty<Site>(), Mathf.Sqrt((float)(area / count)) * .8f);
             // Fixed count: retry masked candidates within a bounded budget. Density: each
             // rejected base candidate represents area intentionally left empty, not a retry.
-            int attempts = mask != null && !n.densityMode ? Math.Max(256, count * 32) : count;
+            int attempts = (mask != null || gray != null) && !n.densityMode ? Math.Max(256, count * 32) : count;
             for (int j = 0; j < attempts && o.points.Count < count; j++)
             {
                 Sample winner = default;
@@ -604,7 +653,8 @@ namespace PdgWorld.Sop
                     var face = faces[lo];
                     float f = Mathf.Sqrt(Rand(r));
                     var sample = Sample.Mix(face.a, Sample.Mix(face.b, face.c, Rand(r)), f);
-                    if (mask != null && !mask.Contains(world.MultiplyPoint3x4(sample.p)))
+                    var w=(mask!=null || gray!=null)?world.MultiplyPoint3x4(sample.p):default;
+                    if ((mask != null && !mask.Contains(w)) || (gray!=null && !gray.Accept(w,r)))
                     {
                         if (it == 0) break;
                         continue;
@@ -621,7 +671,7 @@ namespace PdgWorld.Sop
                 spaced.Add(winner.p);
                 o.points.Add(new Site(winner, j));
             }
-            if (mask!=null && !n.densityMode && o.points.Count<count) o.notice=$"Mask accepted {o.points.Count}/{count} within {attempts} attempts";
+            if ((mask!=null || gray!=null) && !n.densityMode && o.points.Count<count) o.notice=$"Mask accepted {o.points.Count}/{count} within {attempts} attempts";
         }
 
         internal static void Curve(SopNode n, Vector3[] pts, Value o)

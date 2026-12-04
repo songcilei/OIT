@@ -50,10 +50,17 @@ namespace PdgWorld.Editor
                 {card.sources[slot]=src;card.sourceSlots[slot]=OutSlot(wire.output);}
             }
         }
-        internal override void Regions(List<CanvasNode> cards,List<int[]> regions)
+        internal override void Regions(List<CanvasNode> cards,List<CanvasRegion> regions)
         {
-            if(!graph || !graph.nodes.Any(n=>n.op==SopOp.ForEachEnd)) return;
+            if(!graph) return;
+            bool loops=graph.nodes.Any(n=>n.op==SopOp.ForEachEnd);
+            if(!loops && (graph.groups==null || graph.groups.Count==0)) return;
             var ids=graph.nodes.Select((n,i)=>(n.id,i)).ToDictionary(k=>k.id,k=>k.i);
+            if(graph.groups!=null) foreach(var group in graph.groups) {
+                var members=group.members.Where(ids.ContainsKey).Select(id=>ids[id]).ToArray();
+                if(members.Length!=0)regions.Add(new CanvasRegion(members,group.title,true));
+            }
+            if(!loops)return;
             var children=new List<int>[cards.Count];
             for(int i=0;i<cards.Count;i++) foreach(int src in cards[i].sources) if(src>=0)
                 (children[src]??(children[src]=new List<int>())).Add(i);
@@ -65,7 +72,7 @@ namespace PdgWorld.Editor
                 var members=new List<int>{b};var seen=new HashSet<int>{b};todo.Push(b);
                 while(todo.Count>0){int i=todo.Pop();if(i==e||children[i]==null)continue;foreach(int child in children[i])
                     if(ancestors.Contains(child)&&seen.Add(child)){members.Add(child);todo.Push(child);}}
-                if(!seen.Contains(e)) members.Add(e); regions.Add(members.ToArray());
+                if(!seen.Contains(e)) members.Add(e); regions.Add(new CanvasRegion(members.ToArray(),"ForEach  /  " + cards[b].title));
             }
         }
         // Drag a counter to empty canvas: search compatible node/parameter pairs.

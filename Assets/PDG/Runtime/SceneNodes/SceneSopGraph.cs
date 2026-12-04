@@ -32,9 +32,10 @@ namespace PdgWorld.Sop
         SceneOutput,
         CurvePoints,
         GlobalBlackboard, TextureBlackboard, SetLayerBlackboard, GetBlackboard, FilterPointsByBlackboard,
-        GetAssets, SplitFaces, ExplodedView, Connectivity, ForEachBegin, ForEachEnd, SetLayerFromMeshBlackBoard
+        GetAssets, SplitFaces, ExplodedView, Connectivity, ForEachBegin, ForEachEnd, SetLayerFromMeshBlackBoard, ScatterBlackboard, SetLayerFromGeometryBlackboard, Voronoi
     }
 
+    public enum BoardScatterMode { Interior, InnerEdge, OuterBand }
     public enum LoopMode { Piece, IntegerClass }
     public enum LoopParameter { None, Iteration, Count, Value }
 
@@ -44,7 +45,7 @@ namespace PdgWorld.Sop
         Points,
         Curves,
         Prototypes,
-        Scene, LayerSource, Blackboard, WorldMask
+        Scene, LayerSource, Blackboard, WorldMask, GrayTex
     }
 
     public enum MergeMode
@@ -84,6 +85,8 @@ namespace PdgWorld.Sop
         public string[] inputs;
         public Object asset;
         public LoopMode loopMode;
+        public BoardScatterMode boardScatterMode;
+        [Min(0)] public int outwardCells = 1;
         public LoopParameter translateBinding;
         public Vector3 bindingMultiplier = Vector3.right;
         public string beginId;
@@ -95,7 +98,9 @@ namespace PdgWorld.Sop
         [SerializeReference] public BoardMeshSettings meshLayer;
         [SerializeReference] public BoardRead read;
         public bool ignored;
-        public bool OptionalInput(int i)=>op==SopOp.Merge || op==SopOp.GlobalBlackboard || (op==SopOp.ScatterSurface || op==SopOp.CopyToPoints) && i==1;
+        public bool HasGrayInput => op==SopOp.ScatterSurface || op==SopOp.ScatterBlackboard;
+        bool HasOptionalWorldMask => op == SopOp.ScatterSurface || op == SopOp.PointReplicate || op == SopOp.ScatterBlackboard;
+        public bool OptionalInput(int i)=>HasGrayInput && i==2 || op==SopOp.Merge || op==SopOp.GlobalBlackboard || (HasOptionalWorldMask || op==SopOp.CopyToPoints) && i==1;
         public bool includeChildren = true;
         [Tooltip("Bake scene transforms into GetGeo vertices and refresh once after the bound MeshFilters stop changing (after Generate or Preview).")]
         public bool liveWorldMesh;
@@ -108,6 +113,7 @@ namespace PdgWorld.Sop
         public Shape shape;
         public MergeMode merge;
         public PieceMode choice;
+        public bool overridePoolChoice;
         public ReplicateShape distribution;
         public int seed, count = 10, relax, iterations = 1, segments = 12, rows = 10, columns = 10;
         public float radius = .5f, topRadius = .5f, length = .1f, strength = .38f, frequency = 1, density = 1, threshold = 1, planeOffset;
@@ -125,8 +131,10 @@ namespace PdgWorld.Sop
             {
                 switch (op)
                 {
+                    case SopOp.Voronoi: return Kind.GrayTex;
                     case SopOp.GlobalBlackboard: return Kind.Blackboard;
                     case SopOp.TextureBlackboard:
+                    case SopOp.SetLayerFromGeometryBlackboard:
                     case SopOp.SetLayerFromMeshBlackBoard:
                     case SopOp.SetLayerBlackboard: return Kind.LayerSource;
                     case SopOp.GetBlackboard: return Kind.WorldMask;
@@ -135,6 +143,7 @@ namespace PdgWorld.Sop
                         return Kind.Scene;
                     case SopOp.Merge:
                         return merge == MergeMode.Points ? Kind.Points : merge == MergeMode.Prototypes ? Kind.Prototypes : Kind.Scene;
+                    case SopOp.ScatterBlackboard:
                     case SopOp.ScatterSurface:
                     case SopOp.ExtractCentroid:
                     case SopOp.PointReplicate:
@@ -157,13 +166,16 @@ namespace PdgWorld.Sop
 
         public int Ports => op == SopOp.GlobalBlackboard ? (board?.layers.Count ?? 1) :
             op == SopOp.TextureBlackboard || op == SopOp.SetLayerFromMeshBlackBoard || op == SopOp.SetLayerBlackboard || op == SopOp.GetBlackboard ? 0 :
-            op == SopOp.ScatterSurface || op == SopOp.FilterPointsByBlackboard ? 2 : op == SopOp.Merge ? 16 : op == SopOp.GetGeo || op == SopOp.GetAsset || op == SopOp.GetAssets || op == SopOp.Primitive ? 0 : op == SopOp.CopyToPoints || op == SopOp.FilterByDistance || op == SopOp.DeleteNearVertices || op == SopOp.AssignPiece ? 2 : 1;
+            HasGrayInput ? 3 : HasOptionalWorldMask || op == SopOp.FilterPointsByBlackboard ? 2 : op == SopOp.Merge ? 16 : op == SopOp.GetGeo || op == SopOp.GetAsset || op == SopOp.GetAssets || op == SopOp.Primitive ? 0 : op == SopOp.CopyToPoints || op == SopOp.FilterByDistance || op == SopOp.DeleteNearVertices || op == SopOp.AssignPiece ? 2 : 1;
 
         public string PortName(int i)
         {
+            if(HasGrayInput && i==2)return "GrayTex (density, optional)";
             switch (op)
             {
                 case SopOp.GlobalBlackboard: return board?.layers[i].name ?? "Layer";
+                case SopOp.ScatterBlackboard: return i==0 ? "Use Layer" : "World Mask (optional)";
+                case SopOp.PointReplicate: return i==0 ? "Points" : "World mask (optional)";
                 case SopOp.FilterPointsByBlackboard: return i==0 ? "Points" : "World mask";
                 case SopOp.ScatterSurface: return i==0 ? "Geometry / scene" : "World mask (optional)";
                 case SopOp.Merge:
@@ -175,9 +187,9 @@ namespace PdgWorld.Sop
                     return i == 0 ? "Geometry" : "Reference points";
                 case SopOp.FilterByDistance:
                     return i == 0 ? "Candidates" : "Reference points";
+                case SopOp.Voronoi:
                 case SopOp.PointAttributes:
                 case SopOp.FilterByAttribute:
-                case SopOp.PointReplicate:
                 case SopOp.ConnectNearest:
                     return "Points";
                 case SopOp.SweepRibbon:
@@ -195,12 +207,15 @@ namespace PdgWorld.Sop
         {
             if (i < 0 || i >= Ports)
                 return false;
+            if (HasGrayInput && i==2) return k==Kind.GrayTex;
             if (op == SopOp.GlobalBlackboard) return k == Kind.LayerSource;
-            if ((op == SopOp.FilterPointsByBlackboard || op == SopOp.ScatterSurface) && i == 1) return k == Kind.WorldMask;
+            if ((op == SopOp.FilterPointsByBlackboard || HasOptionalWorldMask) && i == 1) return k == Kind.WorldMask;
             if (op == SopOp.Merge)
                 return merge == MergeMode.Points ? k == Kind.Points || k == Kind.Curves : merge == MergeMode.Prototypes ? k == Kind.Geometry || k == Kind.Prototypes : k == Kind.Geometry || k == Kind.Scene;
             switch (PortName(i))
             {
+                case "Use Layer":
+                case "World mask": return k == Kind.WorldMask;
                 case "Target points":
                 case "Reference points":
                 case "Candidates":
@@ -217,10 +232,18 @@ namespace PdgWorld.Sop
         }
     }
 
+    // Editor layout metadata. Groups are not SOPs and never participate in a cook.
+    [Serializable] public sealed class SopNodeGroup
+    {
+        public string title;
+        public List<string> members = new List<string>();
+    }
+
     [CreateAssetMenu(menuName = "PDG/Scene SOP Graph")]
     public sealed class SceneSopGraph : ScriptableObject
     {
         public List<SopNode> nodes = new List<SopNode>();
+        [HideInInspector] public List<SopNodeGroup> groups = new List<SopNodeGroup>();
         public string output;
         public SopNode AddLoop(Vector2 at, out SopNode end)
         {
@@ -243,6 +266,7 @@ namespace PdgWorld.Sop
                 case SopOp.GetAssets: n.prefabSet = new WeightedPrefabSet(); break;
                 case SopOp.GlobalBlackboard: n.board = new BoardGrid { updateMode=BoardUpdateMode.ManualBake }; break;
                 case SopOp.TextureBlackboard: n.image = new BoardTexture(); break;
+                case SopOp.SetLayerFromGeometryBlackboard:
                 case SopOp.SetLayerFromMeshBlackBoard: n.meshLayer = new BoardMeshSettings(); break;
                 case SopOp.SetLayerBlackboard: n.paint = new BoardPaint(); break;
                 case SopOp.GetBlackboard:

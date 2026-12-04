@@ -6,7 +6,7 @@
 
 1. 选择 **Tools → PDG → Open TestGenerate Demo**。这会打开 `Assets/PDG/Samples/TestGenerate/TestGenerate.unity` 和关联的 `TestGenerate.asset`，无需安装 Houdini 或访问 D 盘。单独双击图也能编辑；需要生成时请确认右侧 **Scene host** 是要使用的场景 Host。
 2. **Find node** 按操作跳到指定节点，例如 **Merge → merge3**（四个山体原型）、**FilterByDistance → ROVM**（村庄避让）或 **ScatterSurface → scatter5**（两片湖的位置）。右侧改字段后点 **Generate / Update**，在 Game 视图看示例相机结果。在 Scene 视图启用 Gizmos，选节点点 **Preview selected node** 可看点、线或几何线框和计数。预览限制 4000 个标记，不改变整图参数。
-3. 从 Project 将 FBX / 模型 Prefab / Mesh 拖到画布会创建 **GetAsset**。从 Hierarchy 拖对象会创建 **GetGeo**；场景绑定在当前 Host，不把场景引用写进图。源模型须可读（模型导入面板 **Read/Write**），场景几何需 MeshFilter。画布右键 **Create SOP** 可创建下列任一节点；可以缩放、平移、框选、接线、断线。**New** 创建另一张图。**Clear** 只清除这个 Host 的临时预览和输出，不删除节点、原始资产或场景输入。
+3. 从 Project 将 FBX / 模型 Prefab / Mesh 拖到画布会创建 **GetAsset**。从 Hierarchy 拖对象会创建 **GetGeo**；场景绑定在当前 Host，不把场景引用写进图。编辑器生成可读取关闭 **Read/Write** 的导入模型；仅当独立 Player 运行时需要读取这些源模型，才须在模型导入面板启用 **Read/Write**。场景几何需 MeshFilter。画布右键 **Create SOP** 可创建下列任一节点；可以缩放、平移、框选、接线、断线。**New** 创建另一张图。**Clear** 只清除这个 Host 的临时预览和输出，不删除节点、原始资产或场景输入。
 4. 自建最小图：`Primitive(Grid) → ScatterSurface → CopyToPoints`，把 `GetAsset` 接到 Copy 的第二个端口，再连 `SceneOutput`。Copy 第一个输入永远是目标点，第二个才是原型。多个 GetAsset 先接 `Merge(Prototypes)`；在 AssignPiece 或 Copy 中选 Cycle 或 Weighted。要在复制出的表面再放东西，直接从该 Copy 的输出再连一个 Scatter。Merge 最多 16 路，面板可看来源与数量并调整顺序。
 
 | 用途 | 节点（24 种） |

@@ -329,6 +329,20 @@ namespace PdgWorld.Editor
             if (!outputsOnly) node.input = null;
             foreach (var n in graph.nodes) if (n.input == node.id) n.input = null;
         });
+        internal override NodeClip CaptureNodes(int[] indices)
+        {
+            var a = indices.Select(i => graph.nodes[i]).ToArray();
+            return new NodeClip(this,new NodeClip.Data { world=a },indices,a.Select(n=>n.position));
+        }
+        internal override object[] PasteNodes(NodeClip clip, Vector2 anchor)
+        {
+            var a = clip.Unpack().world; var ids = NodeClip.NewIds(a.Select(n=>n.id));
+            Change("Paste world nodes", () => {
+                foreach (var n in a) { n.id=ids[n.id]; n.input=NodeClip.Map(ids,n.input); n.position+=anchor-clip.origin;
+                    if(n.op==Op.CopyToPoints) graph.schema=PdgVersion.Graph; graph.nodes.Add(n); }
+            });
+            return a;
+        }
         internal override void DeleteNodes(int[] indices) => Change("Delete selected nodes", () => {
             var ids = new HashSet<string>(indices.Select(i => graph.nodes[i].id));
             graph.nodes.RemoveAll(n => ids.Contains(n.id));

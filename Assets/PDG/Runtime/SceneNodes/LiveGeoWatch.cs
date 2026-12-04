@@ -44,6 +44,8 @@ namespace PdgWorld.Sop
                 if(n.ignored){Visit(cook.BypassSource(n)?.id);return;}
                 if (n.op == SopOp.GetGeo) inputs.Add(n);
                 if (n.op == SopOp.ForEachEnd) Visit(n.beginId); // Body may consume only counters, not Begin geometry.
+                if(n.op==SopOp.GetBlackboard)foreach(var layer in cook.LiveLayerInputs(n))Visit(layer.id);
+                if(n.op==SopOp.GlobalBlackboard && n.board.updateMode==BoardUpdateMode.ManualBake)return;
                 foreach (var src in n.inputs) Visit(src);
             }
             Visit(root); Poll(host,revision);

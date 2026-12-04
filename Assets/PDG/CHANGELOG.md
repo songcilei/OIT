@@ -1,5 +1,45 @@
 # PDG World 版本记录
 
+## 0.16.0 · 2026-12-03
+
+- 新增世界 XZ Voronoi 灰度图（分区 / 最近点距离）与 Scene 预览；ScatterSurface、ScatterBlackboard 新增独立可选 In2 GrayTex 密度输入。
+
+## 0.15.15 · 2026-12-02
+
+- ScatterBlackboard 分离 In0 Use Layer 与可选 In1 World Mask；在基础层确定散布区域之后排除遮罩命中的世界坐标。旧图不必重接。
+
+## 0.15.14 · 2026-12-02
+
+- 新增 SetLayerFromGeometryBlackboard：将图内几何正投影到接收层的世界 XZ 地图格，支持 Live、Bake All / Layer 和 Debug。
+
+## 0.15.13 · 2026-12-02
+
+- 增加 ScatterBlackboard：直接从黑板遮罩在层内、内边缘或外扩带生成点，无需 Geometry。
+
+## 0.15.12 · 2026-12-02
+
+- Scene SOP 工具栏新增 Create Group，可框选成组、拖动组标题、改名、解组与撤销，随图保存。
+
+## 0.15.11 · 2026-12-02
+
+- PointReplicate 新增可选 World mask 输入；按子点（以及保留父点）的最终世界 XZ 位置筛选，不补点。
+
+## 0.15.10 · 2026-12-02
+
+- CopyToPoints 单节点预览不再截断模型或点球；共享原型线框，剔除视锥外实例。
+
+## 0.15.9 · 2026-12-02
+
+- 三个节点画布支持 Ctrl+C / Ctrl+V 在鼠标位置复制粘贴；支持多选、内部连线、Del 和撤销。
+
+## 0.15.8 · 2026-12-02
+
+- GetAssets 默认输出全部正权重的 Prefab 原型，直接接 CopyToPoints In1 即逐点按源权重选择；不需要 Merge、重复填写权重或重接旧图。Pick Once Per Cook 可恢复旧的整批单选行为。
+
+## 0.15.7 · 2026-12-02
+
+- Scene SOP：编辑器中的 GetAssets、GetAsset 和 GetGeo 可读取关闭 Read/Write 的导入模型；无需修改 FBX 导入设置。独立 Player 中运行时读取仍要求源网格启用 Read/Write。
+
 ## 0.15.6 · 2026-12-02
 
 - SetLayerFromMeshBlackBoard 直接在 GlobalBlackboard 的地图格上做 XZ 投影；网格线、手绘和 Mesh 覆盖共用原点和地图格距。Mesh 只要与地图格有正面积重叠就占满该格，GetBlackboard 与 Debug 都读取这份压缩覆盖。旧快照原样保留，重烘对应 Mesh 层后生效。

@@ -226,7 +226,7 @@ namespace PdgWorld.Editor
                 var visible = VisibleInputs(n);
                 string issue=n.ignored?null:WireError(n,ids)??(host?host.issues.For(graph,n.id):null)??bakeIssues.For(graph,n.id);
                 if(issue!=null)cardErrors[n.id]=issue;
-                list.Add(new CanvasNode { ignored=n.ignored,error=issue,key = n, pos = n.position, title = n.label, output = n.Output.ToString(), actionLabel=n.op==SopOp.GlobalBlackboard ? "Bake" : null, toggleLabel = n.op == SopOp.GetGeo ? "Live World Mesh" : n.op == SopOp.GlobalBlackboard ? "Debug" : n.op == SopOp.ForEachEnd ? "Debug Mode" : null, toggleValue = n.op == SopOp.ForEachEnd ? n.debugMode : n.op == SopOp.GlobalBlackboard ? debugIds.Contains(n.id) : n.liveWorldMesh, inputs = Enumerable.Range(0, visible.Length).Select(n.PortName).ToArray(), sources = visible.Select(s => s != null && ids.TryGetValue(s, out int i) ? i : -1).ToArray() });
+                list.Add(new CanvasNode { ignored=n.ignored,error=issue,key = n, pos = n.position, title = n.label, output = n.op==SopOp.GetAssets && n.prefabSet?.pickOncePerCook==false ? "Weighted prototypes" : n.Output.ToString(), actionLabel=n.op==SopOp.GlobalBlackboard ? "Bake" : null, toggleLabel = n.op == SopOp.GetGeo ? "Live World Mesh" : n.op == SopOp.GlobalBlackboard ? "Debug" : n.op == SopOp.ForEachEnd ? "Debug Mode" : null, toggleValue = n.op == SopOp.ForEachEnd ? n.debugMode : n.op == SopOp.GlobalBlackboard ? debugIds.Contains(n.id) : n.liveWorldMesh, inputs = Enumerable.Range(0, visible.Length).Select(n.PortName).ToArray(), sources = visible.Select(s => s != null && ids.TryGetValue(s, out int i) ? i : -1).ToArray() });
                 if(hasLoops) DescribeCounters(list[list.Count-1],n,ids);
             }
         }
@@ -237,7 +237,7 @@ namespace PdgWorld.Editor
             if (n.op != SopOp.Merge)
             {
                 if (n.inputs.Length == n.Ports) return n.inputs;
-                var slots = new string[n.Ports]; // Legacy Scatter assets have only one socket.
+                var slots = new string[n.Ports]; // Older nodes may lack a newly added optional socket.
                 Array.Copy(n.inputs, slots, Math.Min(slots.Length, n.inputs.Length));
                 return slots;
             }
@@ -272,6 +272,39 @@ namespace PdgWorld.Editor
             visible[slot] = src < 0 ? null : graph.nodes[src].id;
             if (n.op == SopOp.Merge) StoreMergeInputs(n, visible); else n.inputs=visible;
         });
+        internal override NodeClip CaptureNodes(int[] indices)
+        {
+            var selectedIds = new HashSet<string>(indices.Select(i=>graph.nodes[i].id));
+            // Begin/End are one structural item, as in DeleteNodes.
+            foreach (var end in graph.nodes.Where(n=>n.op==SopOp.ForEachEnd))
+                if (selectedIds.Contains(end.id) || selectedIds.Contains(end.beginId)) { selectedIds.Add(end.id); selectedIds.Add(end.beginId); }
+            var a=graph.nodes.Where(n=>selectedIds.Contains(n.id)).ToArray();
+            return new NodeClip(this,new NodeClip.Data { sop=a, groups=graph.groups?.Where(g=>g.members.Count>0 && g.members.All(selectedIds.Contains)).ToArray() },indices,a.Select(n=>n.position),a.Select(n=>host ? host.Binding(n.id) : null).ToArray());
+        }
+        internal override object[] PasteNodes(NodeClip clip, Vector2 anchor)
+        {
+            var data=clip.Unpack(); var a=data.sop; var ids=NodeClip.NewIds(a.Select(n=>n.id));
+            Edit("Paste SOP nodes", () => {
+                for(int i=0;i<a.Length;i++)
+                {
+                    var n=a[i]; n.id=ids[n.id]; n.position+=anchor-clip.origin;
+                    n.inputs=Array.ConvertAll(n.inputs ?? Array.Empty<string>(),id=>NodeClip.Map(ids,id));
+                    n.beginId=NodeClip.Map(ids,n.beginId);
+                    n.counterWires=Array.FindAll(n.counterWires ?? Array.Empty<CounterWire>(),w=>w!=null && NodeClip.Map(ids,w.beginId)!=null);
+                    foreach(var w in n.counterWires) w.beginId=ids[w.beginId];
+                    foreach(var alias in n.aliases ?? Array.Empty<LoopAlias>()) if(alias!=null) alias.beginId=NodeClip.Map(ids,alias.beginId);
+                    if(n.read!=null) n.read.boardId=NodeClip.Map(ids,n.read.boardId) ?? (clip.source==graph ? n.read.boardId : null);
+                    graph.nodes.Add(n);
+                    var go=clip.bindings[i];
+                    if(host && go && go.scene==host.gameObject.scene) { Undo.RecordObject(host,"Paste SOP bindings"); host.Bind(n.id,go); EditorUtility.SetDirty(host); }
+                }
+                foreach(var group in data.groups ?? Array.Empty<SopNodeGroup>()) {
+                    group.members=group.members.ConvertAll(id=>ids[id]);
+                    (graph.groups ?? (graph.groups=new List<SopNodeGroup>())).Add(group);
+                }
+            });
+            return a;
+        }
         internal override void DeleteNodes(int[] indices) => Edit("Delete SOP nodes", () =>
         {
             var ids = new HashSet<string>(indices.Select(i => graph.nodes[i].id));
@@ -280,6 +313,7 @@ namespace PdgWorld.Editor
                 if (ids.Contains(end.id) || ids.Contains(end.beginId)) { ids.Add(end.id); ids.Add(end.beginId); }
             ids.Remove(null);
             graph.nodes.RemoveAll(n => ids.Contains(n.id));
+            RemoveGroupMembers(ids);
             foreach (var n in graph.nodes)
                 for (int i = 0; i < n.inputs.Length; i++)
                     if (ids.Contains(n.inputs[i]))
@@ -464,6 +498,7 @@ namespace PdgWorld.Editor
                             menu.AddItem(new GUIContent(entry.op + "/" + entry.label), selected == entry.id, () => { selected = entry.id; FrameSelectionNextDraw(); });
                         menu.ShowAsContext();
                     }
+                    GroupToolbar();
                     if (GUILayout.Button("Generate / Update", EditorStyles.toolbarButton))
                         GenerateNow();
                     SetAutoUpdate(GUILayout.Toggle(autoUpdate, new GUIContent("autoUpdate", "Generate after node or parameter edits"), EditorStyles.toolbarButton));
@@ -517,6 +552,7 @@ namespace PdgWorld.Editor
             if (i < 0)
                 return;
             var n = graph.nodes[i];
+            GroupPanel(n);
             GUILayout.Label(n.op.ToString(), EditorStyles.boldLabel);
             if(cardErrors.TryGetValue(n.id,out string issue))EditorGUILayout.HelpBox(issue,MessageType.Error);
             var so = new SerializedObject(graph);
@@ -532,6 +568,10 @@ namespace PdgWorld.Editor
             {
                 case SopOp.GlobalBlackboard: DrawBoardGrid(n,so,node.FindPropertyRelative("board")); break;
                 case SopOp.SetLayerBlackboard: DrawBoardBrush(n,node.FindPropertyRelative("paint")); break;
+                case SopOp.SetLayerFromGeometryBlackboard:
+                    Field(node.FindPropertyRelative("meshLayer"),"dictionaryKey");
+                    EditorGUILayout.HelpBox("Geometry / scene → layer. Projects mesh triangles from world +Y onto the receiving GlobalBlackboard XZ grid. In Manual Bake, click Bake Layer to publish changes.",MessageType.None);
+                    break;
                 case SopOp.SetLayerFromMeshBlackBoard:
                 {
                     var bound=host?host.Binding(n.id):null;
@@ -553,7 +593,9 @@ namespace PdgWorld.Editor
                 case SopOp.TextureBlackboard: DrawBoardTexture(node.FindPropertyRelative("image")); break;
                 case SopOp.GetBlackboard: DrawBoardRead(node.FindPropertyRelative("read")); break;
                 case SopOp.GetAssets:
-                    DrawPrefabSet(node.FindPropertyRelative("prefabSet").FindPropertyRelative("entries"), n.id);
+                    var set=node.FindPropertyRelative("prefabSet");Field(set,"pickOncePerCook");
+                    if(!set.FindPropertyRelative("pickOncePerCook").boolValue)EditorGUILayout.HelpBox("Connect to CopyToPoints In1. Each target point picks from this pool using the weights below.",MessageType.None);
+                    DrawPrefabSet(set.FindPropertyRelative("entries"), n.id);
                     Fields("seed", "includeChildren");
                     break;
                 case SopOp.GetAsset:
@@ -627,11 +669,27 @@ namespace PdgWorld.Editor
                     break;
                 case SopOp.AssignPiece:
                 case SopOp.CopyToPoints:
-                    Fields("choice", "seed");
-                    if (n.choice == PieceMode.Weighted)
-                        Fields("weights");
+                    var provider=graph.nodes.Find(x=>x.id==n.inputs.ElementAtOrDefault(1));
+                    bool fromPool=provider?.op==SopOp.GetAssets && provider.prefabSet?.pickOncePerCook==false;
+                    if(fromPool)Fields("overridePoolChoice");
+                    if(!fromPool || node.FindPropertyRelative("overridePoolChoice").boolValue){Fields("choice");if(n.choice==PieceMode.Weighted)Fields("weights");}
+                    else EditorGUILayout.HelpBox("Per-point selection uses the weights on GetAssets.",MessageType.None);
+                    Fields("seed");
                     if (n.op == SopOp.CopyToPoints)
                         RandomFields();
+                    break;
+                case SopOp.Voronoi:
+                    Fields("grayMode", "grayResolution", "grayManualBounds");
+                    if(n.grayManualBounds) Fields("grayOriginXZ","graySizeXZ"); else Fields("grayPadding");
+                    if(n.grayMode==VoronoiGrayMode.CellValue) Fields("seed"); else Fields("grayDistance");
+                    Fields("invert");
+                    EditorGUILayout.HelpBox("World XZ. Connect Points to Voronoi; connect GrayTex to a second Scatter's In2. Black = no points, white = full density. Outside the image is black.", MessageType.None);
+                    break;
+                case SopOp.ScatterBlackboard:
+                    Fields("boardScatterMode");
+                    if ((BoardScatterMode)node.FindPropertyRelative("boardScatterMode").intValue == BoardScatterMode.OuterBand) Fields("outwardCells");
+                    Fields("densityMode"); Fields(n.densityMode ? "density" : "count", "seed", "relax");
+                    EditorGUILayout.HelpBox("In0 · Use Layer: connect GetBlackboard to define the scatter area. In1 · World Mask (optional): connect another GetBlackboard to exclude matching world XZ positions after edge / outer band selection.", MessageType.None);
                     break;
                 case SopOp.ScatterSurface:
                     Fields("densityMode");
@@ -668,6 +726,8 @@ namespace PdgWorld.Editor
                     break;
                 case SopOp.PointReplicate:
                     Fields("count", "distribution", "scale", "retainParents", "seed");
+                    if (!string.IsNullOrEmpty(n.inputs.ElementAtOrDefault(1)))
+                        EditorGUILayout.HelpBox("World mask tests each output position, including retained parents. Rejected points are not replaced.", MessageType.None);
                     break;
                 case SopOp.ConnectNearest:
                     Fields("radius", "avoidMutual");

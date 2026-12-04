@@ -82,7 +82,7 @@ namespace PdgWorld.Sop
                 var id=owner.inputs[i];if(string.IsNullOrEmpty(id))continue;var n=graph.nodes.Find(v=>v.id==id);if(n==null || n.ignored)continue;
                 if(n.paint!=null){foreach(var m in n.paint.marks)b.Add(m.cell.x,m.cell.y,(long)m.cell.x+1,(long)m.cell.y+1);}
                 else if(n.image!=null){var a=n.image.firstCell;var c=n.image.cellCount;b.Add(a.x,a.y,(long)a.x+c.x,(long)a.y+c.y);}
-                else if(n.meshLayer!=null && host && l.Valid){var root=host.Binding(id);if(!root)continue;bool inactive=n.meshLayer.includeInactive;
+                else if(n.op==SopOp.SetLayerFromMeshBlackBoard && host && l.Valid){var root=host.Binding(id);if(!root)continue;bool inactive=n.meshLayer.includeInactive;
                     foreach(var f in root.GetComponentsInChildren<MeshFilter>(inactive))if(f.sharedMesh && (inactive || f.gameObject.activeInHierarchy) && !LiveGeoWatch.IsSopOutput(f))BoundsOf(f.sharedMesh.bounds,f.transform);
                     foreach(var r in root.GetComponentsInChildren<SkinnedMeshRenderer>(inactive))if(r.sharedMesh && (inactive || r.gameObject.activeInHierarchy) && !r.GetComponentInParent<SceneSopOutputMarker>(true))BoundsOf(r.localBounds,r.transform);}
             }return b.Step;
@@ -136,7 +136,7 @@ namespace PdgWorld.Sop
     }
 
     // Per-cook layer index; no global static state and no dense allocation for untouched world cells.
-    public sealed class WorldBoardLayer
+    public sealed partial class WorldBoardLayer
     {
         readonly BoardGrid grid;
         public readonly BoardLayerType Type;
@@ -156,12 +156,15 @@ namespace PdgWorld.Sop
             var l=grid.Lattice;var low=Vector3.Min(a,Vector3.Min(b,c));var high=Vector3.Max(a,Vector3.Max(b,c));
             return l.X(low.x)<(double)x1+1 && l.Z(low.z)<(double)z1+1 && l.X(high.x)>=x0 && l.Z(high.z)>=z0;
         }
-        internal WorldBoardLayer(BoardGrid grid, BoardLayerType type, SopNode source, SceneSopHost host=null,int mapStep=1)
+        internal WorldBoardLayer(BoardGrid grid, BoardLayerType type, SopNode source, SceneSopHost host=null,int mapStep=1,Value geometry=null)
         {
             this.grid=grid; Type=type;
             if (!grid.Lattice.Valid) throw new ArgumentException("Invalid blackboard origin or cell size");
             if (source == null) return;
-            if (source.op == SopOp.SetLayerFromMeshBlackBoard)
+            if(source.op==SopOp.SetLayerFromGeometryBlackboard) {
+                footprint=BoardMeshFootprint.CaptureGeometry(grid,type,source,geometry,host,mapStep);UseBounds(footprint);
+            }
+            else if (source.op == SopOp.SetLayerFromMeshBlackBoard)
             {
                 footprint=BoardMeshFootprint.Capture(grid,type,source,host,mapStep); UseBounds(footprint);
             }
@@ -215,8 +218,11 @@ namespace PdgWorld.Sop
         }
         public bool ReadBool(Vector3 world)
         {
+            return grid.Lattice.TryCell(world,out var c) && ReadBool(c);
+        }
+        internal bool ReadBool(Vector2Int c)
+        {
             if (Type!=BoardLayerType.Bool) return false;
-            if(!grid.Lattice.TryCell(world,out var c))return false;
             if(footprint!=null) return footprint.Contains(c);
             if(bakedImage!=null) return bakedImage.Flag(c);
             if (marks!=null) return marks.TryGetValue(c,out var m) && m.flag;
@@ -224,9 +230,12 @@ namespace PdgWorld.Sop
         }
         public bool TryRead(Vector3 world, string key, out BoardValue value)
         {
+            value=default;return grid.Lattice.TryCell(world,out var c) && TryRead(c,key,out value);
+        }
+        internal bool TryRead(Vector2Int c,string key,out BoardValue value)
+        {
             value=default;
             if (Type!=BoardLayerType.Dictionary || string.IsNullOrEmpty(key)) return false;
-            if(!grid.Lattice.TryCell(world,out var c))return false;
             if(footprint!=null)
             {
                 if(key!=footprint.Key || !footprint.Contains(c)) return false;
@@ -245,7 +254,7 @@ namespace PdgWorld.Sop
             value.number=p[ch]; return true;
         }
     }
-    public sealed class WorldBoardMask
+    public sealed partial class WorldBoardMask
     {
         internal static readonly WorldBoardMask Empty=new WorldBoardMask();
         WorldBoardMask(){layers=Array.Empty<WorldBoardLayer>();rules=Array.Empty<BoardLayerRule>();}
@@ -256,8 +265,9 @@ namespace PdgWorld.Sop
         public readonly WorldBoardLayer Layer;
         public int LayerCount=>layers.Length;
         public WorldBoardLayer GetLayer(int index)=>layers[index];
-        internal WorldBoardMask(WorldBoardLayer[] layers,BoardLayerRule[] rules,BoardRead read)
-        {this.layers=layers;this.rules=rules;Layer=layers[0];all=read.match==BoardMatch.All;invert=read.invert;}
+        readonly Func<int> mapStep;
+        internal WorldBoardMask(WorldBoardLayer[] layers,BoardLayerRule[] rules,BoardRead read,Func<int> mapStep)
+        {this.mapStep=mapStep;this.layers=layers;this.rules=rules;Layer=layers[0];all=read.match==BoardMatch.All;invert=read.invert;}
         internal bool MayOverlap(Vector3 a,Vector3 b,Vector3 c)
         {
             // Bounds can reject a positive term, but cannot prove a triangle misses a complement.
@@ -270,13 +280,23 @@ namespace PdgWorld.Sop
         }
         public bool Contains(Vector3 world)
         {
+            if(Layer!=null && Layer.Lattice.TryCell(world,out var cell))return ContainsCell(cell);
+            return OutsideMatches();
+        }
+        internal bool OutsideMatches()
+        {
+            foreach(var r in rules)if(r.negateLayer!=all)return r.negateLayer!=invert;
+            return all!=invert;
+        }
+        internal bool ContainsCell(Vector2Int cell)
+        {
             for(int i=0;i<layers.Length;i++){
-                bool hit=Matches(layers[i],rules[i],world)!=rules[i].negateLayer;
+                bool hit=Matches(layers[i],rules[i],cell)!=rules[i].negateLayer;
                 if(hit!=all)return hit!=invert;
             }
             return all!=invert;
         }
-        static bool Matches(WorldBoardLayer layer,BoardLayerRule read,Vector3 world)
+        static bool Matches(WorldBoardLayer layer,BoardLayerRule read,Vector2Int world)
         {
             if(layer.Type==BoardLayerType.Bool)return layer.ReadBool(world);
             if(!layer.TryRead(world,read.key,out var v))return false;

@@ -11,7 +11,7 @@ namespace PdgWorld.Editor
     {
         internal const string Blackboard = "Blackboard";
         internal static bool IsBlackboard(SopOp op) => op == SopOp.GlobalBlackboard || op == SopOp.TextureBlackboard ||
-            op == SopOp.SetLayerFromMeshBlackBoard || op == SopOp.SetLayerBlackboard || op == SopOp.GetBlackboard || op == SopOp.FilterPointsByBlackboard;
+            op == SopOp.SetLayerFromGeometryBlackboard || op == SopOp.SetLayerFromMeshBlackBoard || op == SopOp.SetLayerBlackboard || op == SopOp.GetBlackboard || op == SopOp.FilterPointsByBlackboard || op == SopOp.ScatterBlackboard;
         internal static string Path(SopOp op) => "Create SOP/" + (IsBlackboard(op) ? Blackboard + "/" : "") + op;
     }
 

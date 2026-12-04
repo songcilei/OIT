@@ -44,6 +44,7 @@ namespace PdgWorld.Sop
                     d.UnionWith(Dependencies(Source(begin)));
                 }else{
                     if(!(n.op==SopOp.GlobalBlackboard && n.board.updateMode==BoardUpdateMode.ManualBake))foreach(var id in n.inputs)if(!string.IsNullOrEmpty(id)&&byId.TryGetValue(id,out var s))d.UnionWith(Dependencies(s));
+                    if(n.op==SopOp.GetBlackboard)foreach(var layer in LiveLayerInputs(n))d.UnionWith(Dependencies(layer));
                     if(n.counterWires!=null)foreach(var w in n.counterWires){if(w==null || string.IsNullOrEmpty(w.beginId)|| w.output<LoopParameter.Iteration ||w.output>LoopParameter.Value||Array.IndexOf(n.CounterInputs,w.input)<0)throw new ArgumentException("Invalid counter port: "+n.label);d.Add(w.beginId);}
                     if(n.op==SopOp.Transform){if(n.translateBinding!=LoopParameter.None && !(n.counterWires?.Any(w=>w.input==CounterInput.Translate)??false))d.Add(Current);
                         if(n.fx!=null)foreach(var f in n.fx)if(f!=null&&f.enabled){try{foreach(var alias in f.Compile().sources)d.Add(n.ResolveAlias(alias)??Current);}catch(Exception ex){throw new ArgumentException(n.label+" / "+SopNode.ChannelName(f.channel)+": "+ex.Message,ex);}}}

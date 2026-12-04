@@ -4,6 +4,14 @@ using UnityEngine;
 
 namespace PdgWorld.Sop
 {
+    internal sealed class PrototypePool
+    {
+        readonly double[] cumulative;
+        internal readonly int Seed;
+        internal PrototypePool(double[] cumulative,int seed){this.cumulative=cumulative;Seed=seed;}
+        internal int Pick(System.Random random){double target=random.NextDouble()*cumulative[cumulative.Length-1];
+            int lo=0,hi=cumulative.Length-1;while(lo<hi){int mid=lo+(hi-lo)/2;if(target<cumulative[mid])hi=mid;else lo=mid+1;}return lo;}
+    }
     [Serializable]
     public sealed class WeightedPrefab
     {
@@ -15,6 +23,7 @@ namespace PdgWorld.Sop
     [Serializable]
     public sealed class WeightedPrefabSet
     {
+        public bool pickOncePerCook; // Off: publish all eligible entries and sample per target point.
         public List<WeightedPrefab> entries = new List<WeightedPrefab>();
 
         internal GameObject Pick(System.Random random)

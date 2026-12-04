@@ -84,6 +84,26 @@ namespace PdgWorld.Sop
                     if (hi>lo) spans.Add(new Run((int)z,(int)Math.Floor(lo),(int)(Math.Ceiling(hi)-1)));
                 }
             }
+            Point Project(Vector3 world,string source)
+            {
+                var lattice=grid.Lattice; double x=lattice.X(world.x),z=lattice.Z(world.z);
+                if (!(x>=int.MinValue && x<=(double)int.MaxValue+1 && z>=int.MinValue && z<=(double)int.MaxValue+1))
+                    throw new ArgumentException($"{source}: vertex outside finite 32-bit grid range");
+                return new Point{x=x/tileStep,z=z/tileStep};
+            }
+            Point[] scratch=Array.Empty<Point>();
+            public void Append(Value geometry,Matrix4x4 world,string source)
+            {
+                foreach(var piece in geometry.pieces) {
+                    var matrix=world*(piece.source*piece.frame);
+                    foreach(var part in piece.parts) {
+                        if(part.tri.Length==0) continue;
+                        if(scratch.Length<part.v.Length)scratch=new Point[part.v.Length];
+                        for(int i=0;i<part.v.Length;i++)scratch[i]=Project(matrix.MultiplyPoint3x4(part.v[i].p),source);
+                        for(int i=0;i<part.tri.Length;i+=3)Triangle(scratch[part.tri[i]],scratch[part.tri[i+1]],scratch[part.tri[i+2]]);
+                    }
+                }
+            }
             public void Append(Mesh mesh, Transform t)
             {
 #if UNITY_EDITOR
@@ -93,15 +113,11 @@ namespace PdgWorld.Sop
                 using (var handle=Mesh.AcquireReadOnlyMeshData(mesh))
 #endif
                 {
-                    var data=handle[0]; var pts=new Point[data.vertexCount]; var matrix=t.localToWorldMatrix;var lattice=grid.Lattice;
+                    var data=handle[0]; var pts=new Point[data.vertexCount]; var matrix=t.localToWorldMatrix;var name=t.name;
                     using (var verts=new NativeArray<Vector3>(pts.Length,Allocator.TempJob)) {
                         data.GetVertices(verts);
                         for (int i=0;i<pts.Length;i++) {
-                            var w=matrix.MultiplyPoint3x4(verts[i]);
-                            double x=lattice.X(w.x), z=lattice.Z(w.z);
-                            if (!(x>=int.MinValue && x<=(double)int.MaxValue+1 && z>=int.MinValue && z<=(double)int.MaxValue+1))
-                                throw new ArgumentException($"{t.name}: vertex outside finite 32-bit grid range");
-                            pts[i]=new Point{x=x/tileStep,z=z/tileStep};
+                            pts[i]=Project(matrix.MultiplyPoint3x4(verts[i]),name);
                         }
                     }
                     for(int s=0;s<data.subMeshCount;s++) {
@@ -133,6 +149,15 @@ namespace PdgWorld.Sop
                 }
                 return f;
             }
+        }
+        internal static BoardMeshFootprint CaptureGeometry(BoardGrid grid,BoardLayerType type,SopNode node,Value geometry,SceneSopHost host,int step)
+        {
+            if(geometry==null)throw new ArgumentException("Connect a Geometry input to "+node.label);
+            var key=node.meshLayer.dictionaryKey;
+            if(type==BoardLayerType.Dictionary && string.IsNullOrWhiteSpace(key))throw new ArgumentException("Dictionary Key cannot be empty");
+            var builder=new Builder(grid,step);
+            builder.Append(geometry,host?host.transform.localToWorldMatrix:Matrix4x4.identity,node.label);
+            return builder.Finish(key);
         }
         internal static BoardMeshFootprint Capture(BoardGrid grid, BoardLayerType type, SopNode node, SceneSopHost host,int mapStep)
         {

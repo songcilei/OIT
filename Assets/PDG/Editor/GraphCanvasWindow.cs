@@ -41,6 +41,15 @@ namespace PdgWorld.Editor
         public Vector2 Size => new Vector2(162, 48 + (inputs.Length + ExtraCount) * 19 + (toggleLabel == null ? 0 : 19) + (actionLabel == null ? 0 : 19));
     }
 
+    internal sealed class CanvasRegion
+    {
+        public readonly int[] members;
+        public readonly string title;
+        public readonly bool manual;
+        public CanvasRegion(int[] members, string title, bool manual=false)
+        { this.members=members; this.title=title; this.manual=manual; }
+    }
+
     public abstract class GraphCanvasWindow : EditorWindow
     {
         internal abstract UnityEngine.Object Asset { get; }
@@ -57,13 +66,19 @@ namespace PdgWorld.Editor
         internal abstract void SelectIndex(int i);
         internal abstract void SetNodePosition(int i, Vector2 position);
         internal abstract void AddNodeCommands(Vector2 position, Action<string, Action> add);
+        internal abstract NodeClip CaptureNodes(int[] indices);
+        // Append in clipboard order and return the new canvas keys in the same order.
+        internal abstract object[] PasteNodes(NodeClip clip, Vector2 anchor);
+        static NodeClip clipboard;
+        Vector2 pointer;
+        bool pointerInside;
         internal abstract void DeleteNodes(int[] indices);
         internal void DeleteNode(int i) => DeleteNodes(new[]{i});
         internal abstract void SetInput(int dst, int slot, int src);
         internal virtual bool AcceptsWire(int dst,int slot,int src,int output) => output == -1 && Accepts(dst,slot,src);
         internal virtual void ConnectWire(int dst,int slot,int src,int output) => SetInput(dst,slot,src);
-        internal virtual void Regions(List<CanvasNode> cards,List<int[]> regions) { }
-        readonly List<int[]> regions = new List<int[]>();
+        internal virtual void Regions(List<CanvasNode> cards,List<CanvasRegion> regions) { }
+        readonly List<CanvasRegion> regions = new List<CanvasRegion>();
         internal abstract bool Accepts(int dst, int slot, int src);
         internal abstract void DisconnectNode(int i, bool outputsOnly);
 
@@ -76,6 +91,7 @@ namespace PdgWorld.Editor
         bool marquee, appendBox, toggleBox, collapseOnClick;
         Vector2 boxEnd;
         internal int SelectionCount => selection.Count;
+        internal bool IsNodeSelected(object key) => selection.Contains(key);
         Rect viewport;
         Vector2 size => viewport.size;
         Vector2 start, offset;
@@ -113,6 +129,7 @@ namespace PdgWorld.Editor
             if (e.type == EventType.Layout || r.width < 2 || r.height < 2) return;
             if (viewedAsset != Asset) { ClearGesture(); selection.Clear(); primary = null; viewedAsset = Asset; fit = true; }
             viewport = r;
+            if (e.isMouse || e.type == EventType.ScrollWheel) { pointer = e.mousePosition - r.position; pointerInside = r.Contains(e.mousePosition); }
             if (e.type == EventType.MouseMove && wire < 0) return;
             nodes.Clear(); Describe(nodes); regions.Clear(); Regions(nodes,regions);
             // Inspector edits, Undo or deletion may replace/reindex serialized nodes.
@@ -143,6 +160,10 @@ namespace PdgWorld.Editor
                 if (onlySelected && !selection.Contains(n.key)) continue;
                 lo = Vector2.Min(lo,n.pos); hi = Vector2.Max(hi,n.pos+n.Size);
             }
+            foreach(var region in regions)
+                if(!onlySelected || System.Array.TrueForAll(region.members,i=>selection.Contains(nodes[i].key))) {
+                    var r=RegionBox(region); lo=Vector2.Min(lo,camera2D.Graph(r.min)); hi=Vector2.Max(hi,camera2D.Graph(r.max));
+                }
             if (hi.x >= lo.x) camera2D.Fit(new Rect(lo,hi-lo),size,MinimumZoom);
         }
 
@@ -184,10 +205,20 @@ namespace PdgWorld.Editor
         }
 
         static readonly Color CounterColor = new Color(.96f,.70f,.32f);
-        Rect RegionBox(int[] group)
+        Rect RegionBox(CanvasRegion region)
         {
-            var b=Box(group[0]); foreach(var i in group) { var r=Box(i); b=Rect.MinMaxRect(Mathf.Min(b.x,r.x),Mathf.Min(b.y,r.y),Mathf.Max(b.xMax,r.xMax),Mathf.Max(b.yMax,r.yMax)); }
-            float z=camera2D.zoom;return Rect.MinMaxRect(b.x-12*z,b.y-32*z,b.xMax+12*z,b.yMax+12*z);
+            var group=region.members; var b=Box(group[0]); foreach(var i in group) { var r=Box(i); b=Rect.MinMaxRect(Mathf.Min(b.x,r.x),Mathf.Min(b.y,r.y),Mathf.Max(b.xMax,r.xMax),Mathf.Max(b.yMax,r.yMax)); }
+            // Leave separate, draggable headers when a manual group also contains a ForEach region.
+            float z=camera2D.zoom, pad=(region.manual?20:12)*z;
+            return Rect.MinMaxRect(b.x-pad,b.y-(region.manual?56:32)*z,b.xMax+pad,b.yMax+pad);
+        }
+        CanvasRegion HeaderAt(Vector2 p)
+        {
+            for(int i=regions.Count-1;i>=0;i--) {
+                var b=RegionBox(regions[i]); b.height=19*camera2D.zoom;
+                if(b.Contains(p))return regions[i];
+            }
+            return null;
         }
         void Paint(Vector2 mouse)
         {
@@ -196,8 +227,9 @@ namespace PdgWorld.Editor
             foreach(var group in regions)
             {
                 Rect b=RegionBox(group); var header=new Rect(b.x,b.y,b.width,19*camera2D.zoom);
-                EditorGUI.DrawRect(b,new Color(.25f,.65f,.88f,.13f)); EditorGUI.DrawRect(header,new Color(.16f,.33f,.46f));
-                GUI.Label(header,"  ForEach  /  " + nodes[group[0]].title,EditorStyles.whiteMiniLabel);
+                EditorGUI.DrawRect(b,group.manual ? new Color(.4f,.72f,.46f,.13f) : new Color(.25f,.65f,.88f,.13f));
+                EditorGUI.DrawRect(header,group.manual ? new Color(.20f,.37f,.24f) : new Color(.16f,.33f,.46f));
+                GUI.Label(header,"  " + group.title,EditorStyles.whiteMiniLabel);
             }
             for (int i = 0; i < nodes.Count; i++)
                 for (int j = 0; j < nodes[i].sources.Length; j++)
@@ -336,6 +368,36 @@ namespace PdgWorld.Editor
             }
             ClearGesture();
         }
+        bool ClipboardCommand(Event e)
+        {
+            bool validate = e.type == EventType.ValidateCommand;
+            string cmd;
+            if (validate || e.type == EventType.ExecuteCommand) cmd = e.commandName;
+            else if (e.type == EventType.KeyDown && (e.control || e.command) && !e.alt && !e.shift)
+                cmd = e.keyCode == KeyCode.C ? "Copy" : e.keyCode == KeyCode.V ? "Paste" : null;
+            else return false;
+            if (cmd == "Copy" && selection.Count != 0)
+            {
+                if (!validate)
+                {
+                    var ids = new List<int>();
+                    for (int i = 0; i < nodes.Count; i++) if (selection.Contains(nodes[i].key)) ids.Add(i);
+                    clipboard = CaptureNodes(ids.ToArray());
+                }
+            }
+            else if (cmd == "Paste" && clipboard?.kind == GetType() && pointerInside)
+            {
+                if (!validate)
+                {
+                    var added = PasteNodes(clipboard, camera2D.Graph(pointer));
+                    selection.Clear(); selection.UnionWith(added); primary = added[0]; SelectIndex(nodes.Count);
+                }
+            }
+            else if ((cmd == "Delete" || cmd == "SoftDelete") && selection.Count != 0)
+            { if (!validate) DeleteSelection(); }
+            else return false;
+            e.Use(); Repaint(); return true;
+        }
         void Handle(Event e, bool inside)
         {
             var p = e.mousePosition;
@@ -345,7 +407,9 @@ namespace PdgWorld.Editor
                 if (e.type == EventType.DragPerform) DragAndDrop.AcceptDrag();
                 e.Use(); Repaint(); return;
             }
-            if (e.type == EventType.KeyDown && GUIUtility.keyboardControl == control)
+            if (GUIUtility.keyboardControl == control && !EditorGUIUtility.editingTextField &&
+                !marquee && dragging < 0 && wire < 0 && !panning && ClipboardCommand(e)) return;
+            if (e.type == EventType.KeyDown && GUIUtility.keyboardControl == control && !EditorGUIUtility.editingTextField)
             {
                 if (e.keyCode == KeyCode.Escape) ClearGesture();
                 else if (marquee || dragging >= 0 || wire >= 0 || panning) return;
@@ -392,8 +456,9 @@ namespace PdgWorld.Editor
                 { Solo(i); InvokeNodeAction(i); }
                 else if (i >= 0 && nodes[i].toggleLabel != null && p.y >= Box(i).yMax - (nodes[i].actionLabel==null?19:38)*camera2D.zoom)
                 { Solo(i); ToggleNodeOption(i); }
-                else if (i < 0 && regions.Find(g=>{var b=RegionBox(g);return new Rect(b.x,b.y,b.width,19*camera2D.zoom).Contains(p);}) is int[] group)
+                else if (i < 0 && HeaderAt(p) is CanvasRegion region)
                 {
+                    var group=region.members;
                     selection.Clear(); foreach(int member in group) selection.Add(nodes[member].key);
                     dragging=group[0]; dragKey=nodes[dragging].key; SetPrimary(dragging); start=p; offset=Vector2.zero; GUIUtility.hotControl=control;
                 }

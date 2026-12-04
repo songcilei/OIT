@@ -40,7 +40,6 @@ namespace PdgWorld.Sop
         // Published marker positions only; no scene objects, Game camera renderers, or editor recooks.
         internal static readonly HashSet<SceneSopHost> MarkerHosts=new HashSet<SceneSopHost>();
         internal Vector3[] markerPositions;
-        internal const int MarkerLimit=4000;
 #endif
 
         public GameObject Binding(string id)
@@ -301,7 +300,7 @@ namespace PdgWorld.Sop
                 fallback = null;
                 generated.SetActive(true);
 #if UNITY_EDITOR
-                if(value.points.Count!=0){markerPositions=new Vector3[Mathf.Min(value.points.Count,MarkerLimit)];
+                if(value.points.Count!=0){markerPositions=new Vector3[value.points.Count];
                     for(int i=0;i<markerPositions.Length;i++)markerPositions[i]=value.points[i].v.p;MarkerHosts.Add(this);}
                 UnityEditor.SceneView.RepaintAll();
 #endif
